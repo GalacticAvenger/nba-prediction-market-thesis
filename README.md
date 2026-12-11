@@ -1,12 +1,30 @@
 # Late Game Windows and Longshot Prices in NBA Prediction Markets
 
-This repository contains the analysis code, compact saved outputs, derived game-level files, and figures for a thesis on how NBA late-game price-minus-payoff estimates change with the definition of the game window and the weighting of trades. The main data are 2025–26 Kalshi NBA trades joined to ESPN play-by-play; NHL and Polymarket analyses and a stylized fair-pricing simulation are extensions. The repo does not contain the raw source data or the large intermediate trade panels.
+This repository contains the analysis code, compact saved outputs, derived game-level files, and figures for a thesis on how NBA late-game price-minus-payoff estimates change with the definition of the game window and the weighting of trades. The main data are 2025–26 Kalshi NBA trades joined to ESPN play-by-play; NHL and Polymarket analyses and a stylized fair-pricing simulation are extensions. The repo does not contain the raw source data or the large intermediate trade panels; the section below lists what can be rerun without them and where the full data archive is.
+
+The thesis itself is `thesis/Meddin_CSEC_Senior_Thesis.pdf`.
 
 ## Sign convention
 
 Throughout the thesis, the reported gap is **A = price − payoff (p − Y)**, in percentage points unless stated otherwise. Positive values mean the trade price exceeded the realized payoff; negative values mean the realized payoff exceeded price. Tables and figures use this convention.
 
 Some retained diagnostic outputs predate the final convention and store **payoff − price (Y − p)**. In particular, this applies to `data/interim/phase5/phase5_main.json` (the `primary_estimand_Y_minus_price` field; the same file also has a separate A field), `phase5a_revised.json`, `phase5_residual_outcome_estimators.csv`, `phase5_weighting/phase5_weighting_estimators.csv` (rows where `metric` is `Y_minus_p`), `phase5_crossfit_selection_diagnostic.json`, `phase5_crossfit_selection_diagnostic_games.csv`, `phase5_selection_inference_audit.json`, and `phase5_paired_window_contrast.json`, `phase5_paired_window_contrast.csv`, and `phase5_paired_window_game_differences.csv`. The paired-window fields explicitly contain `y_minus_p` in their names; the cross-fit files store outcomes-minus-price in `observed_gap`. To express these fields as A, multiply them by −1. Their calibration rates and win/loss selection shares do not use this gap sign convention.
+
+## What can be rerun
+
+**From this repository alone** (no raw data needed). These were rerun from a clean copy on a second machine on December 11, 2026 with the pinned requirements:
+
+| Thesis item | Command | Runtime | Result of the rerun |
+|---|---|---|---|
+| Figures 1–3 | `python analysis/build_thesis_figures_2026_11_16.py` | a few seconds | plotted values match the saved CSVs to floating-point rounding |
+| Table 2 and Table B1 (fair-price simulation) | `python analysis/null_simulation_fair_pricing_2026_11_10.py` | about 2 minutes | every simulated estimate matches the saved JSON exactly |
+| Table B2 (six basketball settings) | `python analysis/null_simulation_sensitivity_sweep_2026_11_10.py` | about 1 minute | every value matches the saved JSON exactly |
+
+The simulation script also reports a few observed-season comparison values (overtime share and trade-count ratio). Those need the raw panels, so without them the script reuses the saved values and says so in its output; the simulated estimates do not depend on them. For a quick check that does not overwrite the saved output, run `python analysis/null_simulation_fair_pricing_2026_11_10.py --seasons 20 --out /tmp/sim_check.json`.
+
+**With the full data archive.** Every other table (Tables 1 and 3–10) is computed from Kalshi trades joined to ESPN play-by-play. Those inputs are about 38 GB and are not in this repository. An analysis archive of about 10 GB was submitted with the thesis and is available from the author on request. It holds `data/interim/` (all cached panels except the five rebuilt timestamp-shift panels, which `make phase5-clock-shift` regenerates) the raw NHL files in `data/raw/nhl_2025_26/`, and the 2025–26 NBA game summaries in `data/raw/espn/summaries/` that the NHL script reads for its same-date NBA comparison. The remaining raw NBA and Polymarket downloads, about 25 GB, can be fetched again with the ingestion commands below. Place the archive's `data/` folder at the repository root, then use the rerun commands in the provenance table below. The saved outputs behind every table are included here, so each number in the thesis can be checked against a file without rerunning anything.
+
+Two descriptive numbers in the thesis text are not stored in the other outputs: the count of games with a winning eligible contract in each window (Section 6.4) and the median delay of ESPN's end-of-game record (Section 4). `python analysis/verify_thesis_counts_2026_12_11.py` recomputes both from the full data and writes `data/interim/phase5/thesis_count_checks_2026_12_11.json`. The saved output from a run on the full data on December 11, 2026 is included: 66 and 122 games, and a median of 4 seconds between the end-of-game record and the ESPN record before it.
 
 ## Thesis table and figure provenance
 
@@ -62,7 +80,7 @@ python3 -m pip install -r requirements.txt
 
 `requirements.txt` pins: `requests==2.32.5`, `urllib3==2.5.0`, `pandas==2.2.3`, `pyarrow==21.0.0`, `numpy==2.3.5`, `scipy==1.16.1`, `statsmodels==0.14.5`, `scikit-learn==1.7.2`, `lightgbm==4.6.0`, `numba==0.62.0`, `llvmlite==0.45.0`, `matplotlib==3.10.7`, and `websockets==17.3`.
 
-The documented analysis rerun commands above use cached data. They do not all fetch raw inputs themselves. For the complete legacy Phase 1–5 workflow, see `ANALYSIS_README.md` and `Makefile`; `make phase5` runs the cached Phase 5 pipeline after its input preflight. A clone without the omitted data can inspect the compact JSON/CSV outputs and figures but cannot regenerate every estimate from source trades.
+The documented analysis rerun commands above use cached data. They do not all fetch raw inputs themselves. For the complete legacy Phase 1–5 workflow, see `ANALYSIS_README.md` and `Makefile`; `make phase5` runs the cached Phase 5 pipeline after its input preflight. A clone without the omitted data can rerun the figures and both simulations (see "What can be rerun" above) and inspect the compact JSON/CSV outputs, but cannot regenerate the trade-based estimates from source trades.
 
 ## Additional files included for the final thesis
 

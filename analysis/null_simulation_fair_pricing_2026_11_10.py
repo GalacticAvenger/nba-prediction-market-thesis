@@ -2,13 +2,14 @@
 Prices are exact probabilities under each simulated random-walk game, computed
 by backward induction. Only estimator sufficient statistics are retained."""
 from __future__ import annotations
-import json, math, sys, glob
+import argparse, json, math, sys, glob
 from pathlib import Path
 import numpy as np
 from numba import njit
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"data/interim/phase5/fair_pricing_null_simulation_2026_11_10.json"
+DEFAULT_OUT=ROOT/"data/interim/phase5/fair_pricing_null_simulation_2026_11_10.json"
+OUT=DEFAULT_OUT
 R=1000
 G=1230
 SEED=20261110
@@ -219,7 +220,34 @@ def real_comparators():
         'final5_mean_trades_with_winning_longshot':float(nw.mean()),'final5_mean_trades_without_winning_longshot':float(nn.mean()),
         'final5_trade_count_ratio':float(nw.mean()/nn.mean()),'games_with_winning':int(len(nw)),'games_without_winning':int(len(nn))}}
 
+def real_comparators_or_saved():
+    """Observed-season comparators for the simulation checks.
+
+    They are computed from the raw trade panels when those are present. A public
+    clone does not include the panels, so in that case the values saved in the
+    committed output are reused and labelled as such. The simulated estimates do
+    not depend on these comparators.
+    """
+    try:
+        out=real_comparators(); out['source']='recomputed from local raw panels'
+        return out
+    except (FileNotFoundError, OSError, ValueError, ImportError, KeyError) as exc:
+        saved=json.loads(DEFAULT_OUT.read_text()).get('real_comparators') if DEFAULT_OUT.exists() else None
+        if saved is None: raise
+        print(f'Raw panels not available ({type(exc).__name__}); reusing saved real_comparators from {DEFAULT_OUT.name}',flush=True)
+        saved=dict(saved); saved['source']='saved values reused; raw panels not present in this copy'
+        return saved
+
 def main():
+    global R, OUT
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--seasons',type=int,default=R,help='synthetic seasons per variant (thesis run: 1000)')
+    ap.add_argument('--out',type=Path,default=None,help='output JSON path; required when --seasons differs from 1000 so the saved thesis output is not overwritten')
+    args=ap.parse_args()
+    if args.seasons!=R and args.out is None:
+        ap.error('--out is required when --seasons is not 1000')
+    R=args.seasons
+    if args.out is not None: OUT=args.out
     out={'design':{'A':'p-Y','seasons':R,'games_per_season':G,'seed':SEED,
       'uncertainty':'Monte Carlo SE across synthetic-season estimates; no within-season bootstrap',
       'windows':{'final5':'last 10 possession steps of regulation (5 game-clock minutes)','retro10m':'last 600 simulated wall-clock seconds before game end',
@@ -245,7 +273,7 @@ def main():
         'wall_clock':'Each possession lasts 30 game-clock seconds plus an exponential stoppage delay. Base mean delays are 4 seconds (NBA) and 5 seconds (hockey); in a close final five minutes, add 25 seconds (NBA, absolute margin at most 6) or 35 seconds (hockey, absolute margin at most 1). These are transparent stylized assumptions, not fitted estimates.',
         'trade_arrivals':'The close-state multiplier peaks at 4x for a 50-50 win probability; 0.15 is the probability-distance scale and 0.5 adds up to 50% for late clock. Sport-specific base rates 7.5/sec (NBA) and 0.25/sec (hockey) scale the eligible final-five row counts toward the observed league-specific sample levels; the rate shape is not fitted.',
         'symmetric_start':'Every game starts tied with equal team strength; there is no home advantage, team heterogeneity, or point drift. This isolates estimator behavior under an intentionally minimal fair-pricing null.'},
-      'real_comparators':real_comparators()}
+      'real_comparators':real_comparators_or_saved()}
     print('Running NBA baseline',flush=True)
     out['NBA']=run('NBA',48,[-3,-2,-1,0,1,2,3],[.04,.12,.22,.24,.22,.12,.04],[4.,25.],6,120,SEED,7.5)
     print('Running hockey rare-scoring variant',flush=True)

@@ -1,0 +1,46 @@
+{
+  "purpose": "Checks of two descriptive numbers quoted in the thesis text",
+  "section_6_4_winning_contract_games": {
+    "paired_games": 557,
+    "retrospective_trades": 531413,
+    "final_five_trades": 893400,
+    "games_with_winning_contract_retrospective_10m": 66,
+    "games_with_winning_contract_final_five": 122,
+    "thesis_values": {
+      "paired_games": 557,
+      "retrospective": 66,
+      "final_five": 122
+    },
+    "expected_trade_counts": {
+      "retrospective": 531413,
+      "final_five": 893400
+    }
+  },
+  "section_4_end_record_delay": {
+    "games": 1231,
+    "last_record_type_counts": {
+      "End Game": 1221,
+      "Substitution": 3,
+      "Free Throw - 2 of 2": 3,
+      "Bad Pass\nTurnover": 1,
+      "Jump Shot": 1,
+      "End Period": 1,
+      "Reverse Layup Shot": 1
+    },
+    "delay_vs_last_record_not_starting_with_End": {
+      "games": 1231,
+      "median_seconds": 26.0,
+      "p25_seconds": 16.0,
+      "p75_seconds": 41.0,
+      "share_zero": 0.007311129163281885
+    },
+    "delay_vs_last_strictly_earlier_record": {
+      "games": 1231,
+      "median_seconds": 4.0,
+      "p25_seconds": 3.0,
+      "p75_seconds": 9.0,
+      "share_zero": 0.0
+    },
+    "thesis_value_median_seconds": 4
+  }
+}
