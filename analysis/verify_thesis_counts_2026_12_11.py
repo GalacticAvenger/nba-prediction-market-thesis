@@ -128,11 +128,18 @@ def end_record_delay(pbp_dir: Path = PBP_DIR) -> dict:
 
 
 def main() -> None:
-    out = {
-        "purpose": "Checks of two descriptive numbers quoted in the thesis text",
-        "section_6_4_winning_contract_games": winning_contract_game_counts(),
-        "section_4_end_record_delay": end_record_delay(),
-    }
+    try:
+        out = {
+            "purpose": "Checks of two descriptive numbers quoted in the thesis text",
+            "section_6_4_winning_contract_games": winning_contract_game_counts(),
+            "section_4_end_record_delay": end_record_delay(),
+        }
+    except FileNotFoundError as exc:
+        raise SystemExit(
+            "This check needs the full data archive under data/ (see README, "
+            f"'What can be rerun'). Missing input: {exc.filename or exc}\n"
+            f"The saved result of the December 11, 2026 run is in {OUT.relative_to(ROOT)}."
+        )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
