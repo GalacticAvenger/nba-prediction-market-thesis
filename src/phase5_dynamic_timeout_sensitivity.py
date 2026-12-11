@@ -4,7 +4,7 @@ Run from this repository's root when the original project data are in the
 parent directory:
     python src/phase5_dynamic_timeout_sensitivity.py \
         --root .. \
-        --output TIMING_SENSITIVITY.json
+        --output notes/TIMING_SENSITIVITY.json
 
 Requires the existing Phase 2 PBP/timeout cache and Phase 5 late-trade cache.
 This is an exploratory timing sensitivity, a sensitivity analysis for the

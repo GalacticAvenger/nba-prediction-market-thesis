@@ -248,8 +248,8 @@ Key outputs are
 `data/interim/phase6/polymarket_wallet_position_sample.csv`, and
 `data/interim/phase6/polymarket_wallet_payout_reconciliation_sample.csv`.
 The expanded exact-join sample and its per-profile attrition/inventory bounds
-are in [`polymarket_wallet_inventory_extension_summary.json`](data/interim/phase6/polymarket_wallet_inventory_extension_summary.json)
-and [`polymarket_wallet_inventory_extension_summary.csv`](data/interim/phase6/polymarket_wallet_inventory_extension_summary.csv).
+are in [`polymarket_wallet_inventory_extension_summary.json`](../data/interim/phase6/polymarket_wallet_inventory_extension_summary.json)
+and [`polymarket_wallet_inventory_extension_summary.csv`](../data/interim/phase6/polymarket_wallet_inventory_extension_summary.csv).
 The independent receipt comparison is in
 `data/interim/phase6/polymarket_wallet_redemption_receipt_validation.csv`.
 On-chain prior-block balances are in

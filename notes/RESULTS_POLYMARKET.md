@@ -181,7 +181,7 @@ same-game, same-team outcomes** (0 mismatches).
 This audit applies to the Phase 6 selection-analysis runner, which already used the
 audited outcome-token join. A separate Phase 5 residual loader had an abbreviation
 normalization defect; its correction and matched-minute longshot-side comparison
-are documented in [`RESULTS.md`](RESULTS.md) and [`DEVIATIONS.md`](DEVIATIONS.md).
+are documented in [`RESULTS.md`](RESULTS.md) and [`DEVIATIONS.md`](../DEVIATIONS.md).
 
 All 89 pre-fix mismatches (game id, market, selected team, Gamma resolved winner):
 
