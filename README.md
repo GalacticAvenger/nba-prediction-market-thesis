@@ -1,8 +1,34 @@
 # Late Game Windows and Longshot Prices in NBA Prediction Markets
 
-This repository contains the analysis code, compact saved outputs, derived game-level files, and figures for a thesis on how NBA late-game price-minus-payoff estimates change with the definition of the game window and the weighting of trades. The main data are 2025–26 Kalshi NBA trades joined to ESPN play-by-play; NHL and Polymarket analyses and a stylized fair-pricing simulation are extensions. The repo does not contain the raw source data or the large intermediate trade panels; the section below lists what can be rerun without them and where the full data archive is.
+Sam Meddin. CSEC Senior Project, Yale University, December 2026. Advisor: Yang Cai.
 
-The thesis itself is `thesis/Meddin_CSEC_Senior_Thesis.pdf`.
+**Thesis:** [`thesis/Meddin_CSEC_Senior_Thesis.pdf`](thesis/Meddin_CSEC_Senior_Thesis.pdf)
+
+This repository holds the analysis code, the saved outputs behind every table and figure, and the figures for the thesis. The main data are 2025–26 Kalshi NBA trades joined to ESPN play-by-play. NHL and Polymarket analyses and a stylized fair-pricing simulation are extensions. The raw source data and the large intermediate trade panels are not in the repository; "What can be rerun" below says what works without them.
+
+## Abstract
+
+Prediction market prices are widely viewed as the real probability, but recent work argues that near the end of sports games, low priced contracts on Kalshi win less often than the price implies. This thesis asks if this gap is a reflection of mispricing or of measurement. Kalshi trades from the 2025-2026 NBA and NHL seasons are examined for contracts ranging from 5¢ to 20¢. The first finding is that the price to payoff gap depends on how the window is drawn. A window drawn using the ten minutes before the final play of the game shows that prices exceeded payoffs by 6.24 percentage points (95% CI 3.45 to 8.39), whereas in the final five minutes of regulation of the same games, the gap is not statistically significant, measured at 0.41 (−3.88 to 4.01). The second finding is that weighting each game equally does not produce a fair test of pricing. How heavily a game is traded relates to how it ends. This weighting raises the gap in NBA games and lowers it in NHL. A simulation with fair pricing is used to test this, showing the backward window still has a 4-to-5-point gap, whereas methods that identify in real time if a trade is included in the window and how much it is weighted produce no gap. Methods that follow this rule produce a gap of about 1 point in the real data; however, the confidence interval does include 0. Since one season of data cannot rule out a gap, I do not claim the market is efficient. The contribution is a rule for determining what windows and weighting can test fair pricing.
+
+![Figure 3 of the thesis](figures/thesis/figure3_nba_estimates_and_simulation.png)
+
+*Thesis Figure 3. Each NBA estimate with its 95% confidence interval, where the gap is price minus payoff. Estimates are grouped by whether inclusion and weight are fixed at the time of the trade. Diamonds are the fair-price simulation values.*
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `thesis/` | The submitted thesis PDF |
+| `analysis/` | Scripts for the final thesis: figures, the fair-pricing simulation and its sensitivity sweep, the added estimands, and the checks of numbers quoted in the text |
+| `src/` | The data pipeline (ingestion, play-by-play matching, the P* model, the trade panel) and the Phase 5 and 6 analyses. It also holds exploratory scripts whose results are not in the thesis |
+| `data/interim/` | Saved outputs: the JSON and CSV files that hold every number reported in the thesis, plus game-level files |
+| `figures/thesis/` | Figures 1 to 3 with the values plotted in each |
+| `figures/phase5/`, `tables/phase5/` | Outputs of the earlier Phase 5 pipeline. They are not used in the thesis, and several report payoff minus price |
+| `notes/` | Working notes kept during the analysis. See `notes/README.md` |
+| `PREDICTIONS.md` | The predictions written before the Phase 5 analysis |
+| `DEVIATIONS.md` | Chronology of analysis decisions, including choices made after results were seen |
+| `SPECIFICATION_STATUS.md` | What was and was not fixed in advance |
+| `Makefile`, `config.yaml`, `requirements.txt` | Pipeline targets, settings, and the pinned environment |
 
 ## Sign convention
 
@@ -24,7 +50,7 @@ The simulation script also reports a few observed-season comparison values (over
 
 **With the full data archive.** Every other table (Tables 1 and 3–10) is computed from Kalshi trades joined to ESPN play-by-play. Those inputs are about 38 GB and are not in this repository. An analysis archive of about 10 GB was submitted with the thesis and is available from the author on request. It holds `data/interim/` (all cached panels except the five rebuilt timestamp-shift panels, which `make phase5-clock-shift` regenerates) the raw NHL files in `data/raw/nhl_2025_26/`, and the 2025–26 NBA game summaries in `data/raw/espn/summaries/` that the NHL script reads for its same-date NBA comparison. The remaining raw NBA and Polymarket downloads, about 25 GB, can be fetched again with the ingestion commands below. Place the archive's `data/` folder at the repository root, then use the rerun commands in the provenance table below. The saved outputs behind every table are included here, so each number in the thesis can be checked against a file without rerunning anything.
 
-Two descriptive numbers in the thesis text are not stored in the other outputs: the count of games with a winning eligible contract in each window (Section 6.4) and the median delay of ESPN's end-of-game record (Section 4). `python analysis/verify_thesis_counts_2026_12_11.py` recomputes both from the full data and writes `data/interim/phase5/thesis_count_checks_2026_12_11.json`. The saved output from a run on the full data on December 11, 2026 is included: 66 and 122 games, and a median of 4 seconds between the end-of-game record and the ESPN record before it.
+A few descriptive numbers in the thesis text are not stored in the other outputs: the count of games with a winning eligible contract in each window (Section 6.4), the median delay of ESPN's end-of-game record (Section 4), and the size of the Polymarket inventory sample (Section 6.9). `python analysis/verify_thesis_counts_2026_12_11.py` recomputes them from the full data and writes `data/interim/phase5/thesis_count_checks_2026_12_11.json`. The saved output from the December 11, 2026 run on the full data is included.
 
 ## Thesis table and figure provenance
 
@@ -47,10 +73,18 @@ Each row maps the thesis item to the script and saved output containing its valu
 | Figure 1 — retrospective-window calibration | `analysis/build_thesis_figures_2026_11_16.py` | `figures/thesis/figure1_retrospective_window_calibration.png` and `.pdf`; plotted values in `figure1_calibration_bins.csv` and `figure1_calibration_curves.csv` | `python analysis/build_thesis_figures_2026_11_16.py` |
 | Figure 2 — paired game gaps | `analysis/build_thesis_figures_2026_11_16.py` | `figures/thesis/figure2_paired_games_window_gaps.png` and `.pdf`; plotted game values in `figure2_paired_game_points.csv` | `python analysis/build_thesis_figures_2026_11_16.py` |
 | Figure 3 — NBA estimates and simulation means | `analysis/build_thesis_figures_2026_11_16.py` | `figures/thesis/figure3_nba_estimates_and_simulation.png` and `.pdf`; plotted estimates in `figure3_estimates_and_intervals.csv` | `python analysis/build_thesis_figures_2026_11_16.py --figure3-only` |
+| Section 6.1 — Prelec fit for the 2,524,781-trade curve | `src/phase5a.py` | `data/interim/phase5/phase5a_bootstrap.json` (`d_full_regular_season`); `data/interim/phase5/phase5a_bootstrap_bins.csv` | `python src/phase5a.py` |
+| Section 6.1 — rebuilt market-close window | `src/phase5_close_time_moshrefi_window.py` | `data/interim/phase5/close_time_window_march_midmay_2026.json` | `python src/phase5_close_time_moshrefi_window.py` |
+| Section 6.3 — reference-population gap, 10¢ check, leave-one-game-out range | `analysis/fresh_results_audit_2026_11_10.py`; `src/phase5_selection_inference_audit.py` | `data/interim/phase5/fresh_results_audit_2026_11_10.json`; `data/interim/phase5/phase5_selection_inference_audit.json`; `data/interim/phase5/phase5_crossfit_selection_diagnostic_games.csv` | `python analysis/fresh_results_audit_2026_11_10.py`; `make phase5-selection-inference-audit` |
+| Table 4 — later-game holdout row | `src/phase5_temporal_selection_validation.py` | `data/interim/phase5/phase5_temporal_selection_validation.json` | `make phase5-temporal-selection-validation` |
+| Table 4 — Polymarket rows | `src/phase5_polymarket_selection_crossfit.py`; `src/phase5_selection_inference_audit.py` | `data/interim/phase5/phase5_selection_inference_audit.json` (`polymarket`); `data/interim/phase5/fresh_results_audit_2026_11_10.json` | `make phase5-polymarket-selection-crossfit`; `make phase5-selection-inference-audit` |
+| Sections 6.5 and 6.7 — trade counts by outcome, taker-side split; Section 6.8 — NHL paired levels and first trade | `analysis/fresh_results_audit_2026_11_10.py`; `analysis/additional_estimands_2026_11_10.py` | `data/interim/phase5/fresh_results_audit_2026_11_10.json`; `data/interim/phase5/additional_estimands_2026_11_10.json` | `python analysis/fresh_results_audit_2026_11_10.py`; `python analysis/additional_estimands_2026_11_10.py` |
+| Section 6.9 and Appendix A — Polymarket late-game gaps | `src/phase5_residual_outcome_weighting.py` | `data/interim/phase5/phase5_residual_outcome_estimators.csv` (stored as payoff minus price) | `python src/phase5_residual_outcome_weighting.py` |
+| Section 6.9 and Appendix A — Polymarket account comparisons | `src/phase6_wallet_profile_sensitivity.py`; `src/phase6_wallet_execution_style.py`; `src/phase6_inventory_extension_summary.py` | `data/interim/phase6/polymarket_wallet_profile_sensitivity.json`; `data/interim/phase6/prior_game_behavior/execution_style/execution_style_summary.json`; `data/interim/phase6/polymarket_wallet_inventory_extension_summary.json`; `notes/WALLET_STUDY.md` | `make phase6-wallet-profile-sensitivity`; `make phase6-wallet-execution-style`; `make phase6-wallet-inventory-extension-summary` |
+| Sections 4, 6.4 and 6.9 — end-of-game record delay; games with a winning contract; Polymarket inventory sample size | `analysis/verify_thesis_counts_2026_12_11.py` | `data/interim/phase5/thesis_count_checks_2026_12_11.json` | `python analysis/verify_thesis_counts_2026_12_11.py` |
 
 All three figures, their value CSVs, `figures/thesis/figure_values_manifest.json`, and the Figure 3 retrospective equal-game interval at `data/interim/phase5/retrospective_equal_game_ci_for_figures.json` are included. Figure 1 also depends on `phase5a_bootstrap_bins.csv`; Figure 3 additionally uses the saved cross-fit, inference-audit, weighting, and simulation outputs listed above. NHL game-level estimate and coverage CSVs are included so the NHL sample can be inspected without the trade-level panel.
 
-The close-time diagnostic is an additional analysis, not one of Tables 1–10: run `python src/phase5_close_time_moshrefi_window.py`; its saved results are in `data/interim/phase5/close_time_window_march_midmay_2026.json`.
 The P* filter comparison quoted in Section 5.2 of the thesis is saved in `data/interim/phase5/pstar_filter_gap_comparison_2026_11_16.json`; regenerate it with `python analysis/pstar_filter_gap_comparison_2026_11_16.py`.
 
 ## Data sources and reproduction
@@ -80,11 +114,11 @@ python3 -m pip install -r requirements.txt
 
 `requirements.txt` pins: `requests==2.32.5`, `urllib3==2.5.0`, `pandas==2.2.3`, `pyarrow==21.0.0`, `numpy==2.3.5`, `scipy==1.16.1`, `statsmodels==0.14.5`, `scikit-learn==1.7.2`, `lightgbm==4.6.0`, `numba==0.62.0`, `llvmlite==0.45.0`, `matplotlib==3.10.7`, and `websockets==17.3`.
 
-The documented analysis rerun commands above use cached data. They do not all fetch raw inputs themselves. For the complete legacy Phase 1–5 workflow, see `ANALYSIS_README.md` and `Makefile`; `make phase5` runs the cached Phase 5 pipeline after its input preflight. A clone without the omitted data can rerun the figures and both simulations (see "What can be rerun" above) and inspect the compact JSON/CSV outputs, but cannot regenerate the trade-based estimates from source trades.
+The documented analysis rerun commands above use cached data. They do not all fetch raw inputs themselves. For the complete Phase 1–5 workflow, see the `Makefile`; `make phase5` runs the cached Phase 5 pipeline after its input preflight. A clone without the omitted data can rerun the figures and both simulations (see "What can be rerun" above) and inspect the compact JSON/CSV outputs, but cannot regenerate the trade-based estimates from source trades.
 
-## Additional files included for the final thesis
+## Other saved files
 
-In addition to the requested scripts and outputs, this branch includes the saved inputs required to reproduce the plotted values and key table values: the fresh-results audit script/output; the one-cent Prelec bins and fit/bootstrap output; selection-formula bins/output; the cross-fit game-level diagnostic CSV and inference audit; the weighting summary/estimates; the primary cost output; timestamp-shift summary; and NHL game-level estimates/coverage. `figures/thesis/figure2_paired_game_points.csv` contains 557 game-level observations; the NHL files contain game-level summaries only. No raw trade-level parquet is added by this update. Files are small derived summaries; the repository is kept below 100 MB.
+Beyond the files in the provenance table, `data/interim/` holds outputs of sensitivity analyses that `DEVIATIONS.md` and the notes describe but the thesis does not report, such as the 10–40¢ band and the weighting audit. `figures/thesis/figure2_paired_game_points.csv` has the 557 game-level observations plotted in Figure 2, and the NHL folder has game-level summaries. No trade-level data is in the repository.
 
 ## Scope and limitations
 

@@ -79,7 +79,7 @@ The `KXNBAGAME-26JAN24GSWMIN` event was initially matched to the postponed ESPN 
 
 ## Kalshi maker-fee status
 
-The archived Oct. 1, 2025 and Feb. 5, 2026 fee PDFs establish the general taker and maker formulas and rounding rules, but do not enumerate maker-fee-eligible series. Current `KXNBAGAME` series metadata reports `quadratic_with_maker_fees` (multiplier 1); the current value does not establish historical status. The accessible historical series API and archived fee PDFs do not establish when maker fees began on `KXNBAGAME` or the applicability on each 2025–26 trade date. The earlier specific start-date claim is withdrawn. Maker amounts in `RESULTS.md` are formula illustrations only and must not be applied as observed historical costs until series history is established.
+The archived Oct. 1, 2025 and Feb. 5, 2026 fee PDFs establish the general taker and maker formulas and rounding rules, but do not enumerate maker-fee-eligible series. Current `KXNBAGAME` series metadata reports `quadratic_with_maker_fees` (multiplier 1); the current value does not establish historical status. The accessible historical series API and archived fee PDFs do not establish when maker fees began on `KXNBAGAME` or the applicability on each 2025–26 trade date. The earlier specific start-date claim is withdrawn. Maker amounts in `notes/RESULTS.md` are formula illustrations only and must not be applied as observed historical costs until series history is established.
 
 ## Possession sequence limits
 
@@ -103,7 +103,7 @@ One in-game transaction per month from October 2025 through June 2026 was initia
 
 ### Polymarket Data API collection update
 
-The no-key legacy `GET /trades` endpoint was tested for the Oct. 21, 2025 Rockets–Thunder and June 3, 2026 Knicks–Spurs markets. `takerOnly=false` returns both maker and taker rows; on Oct. 21 it reproduced all 4,525 maker `OrderFilled` receipt rows (alongside 3,488 taker rows). Inclusive epoch-second `start`/`end` filters page the June market below the 10,000-offset ceiling: the full Gamma open-to-close span returned 38,950 taker rows across seven windows (largest 8,989), and the four windows over the previously cached span reproduced its 11,000-row multiset. Six maker fills across five additional game markets matched cached receipts. The Data API is the approved primary source for continuation; no paid/keyed source has been used. See `RESULTS_POLYMARKET.md` and the raw probes under `data/raw/polymarket/api_step1_probe/`.
+The no-key legacy `GET /trades` endpoint was tested for the Oct. 21, 2025 Rockets–Thunder and June 3, 2026 Knicks–Spurs markets. `takerOnly=false` returns both maker and taker rows; on Oct. 21 it reproduced all 4,525 maker `OrderFilled` receipt rows (alongside 3,488 taker rows). Inclusive epoch-second `start`/`end` filters page the June market below the 10,000-offset ceiling: the full Gamma open-to-close span returned 38,950 taker rows across seven windows (largest 8,989), and the four windows over the previously cached span reproduced its 11,000-row multiset. Six maker fills across five additional game markets matched cached receipts. The Data API is the approved primary source for continuation; no paid/keyed source has been used. See `notes/RESULTS_POLYMARKET.md` and the raw probes under `data/raw/polymarket/api_step1_probe/`.
 
 ### Polymarket sports order delay assumption
 
@@ -120,7 +120,7 @@ not the reported Phase 5a estimates.
 
 ## Phase 5a benchmark definition and limits (2026-10-21)
 
-The comparison follows Moshrefi's stated convention that the market close coincides with game end. Recorded Kalshi `close_time` is a median 14.25 minutes after last ESPN play, so the recorded-close version (a) is only a diagnostic. The earlier post-game explanation is rejected. Version (d) uses the last ESPN play as game end, the prior `[0,10)` wall-clock minutes, in-game rows, each market's YES price/outcome, and the date scope including playoffs. Its paper-date sample is 958,727 trades. Restricting to regular-season games, the closer product-scope comparison has 659,214 trades across 334 games, versus the 327,473 reference used for the paper's near-expiry estimate. Splitting by ticker side gives 315,062 home-YES and 344,152 away-YES rows (333 games each), which suggests a possible market-side or trade-unit convention behind the approximate factor-of-two difference. This remains an unverified explanation: side-specific fitted curves differ, and the preprint does not publish a row-level count rule that resolves it. The combined regular-season isotonic α is 1.526 [1.311, 1.856], β=1.197 [1.090, 1.373], versus the reference α=1.516, β=1.182. This is a qualified curve-shape comparison, not an exact replication. Other candidate differences include market/date filters, source coverage, and timing. Quick checks and game-clustered intervals are reported in RESULTS.md and `data/interim/phase5/phase5_quick_checks.json`.
+The comparison follows Moshrefi's stated convention that the market close coincides with game end. Recorded Kalshi `close_time` is a median 14.25 minutes after last ESPN play, so the recorded-close version (a) is only a diagnostic. The earlier post-game explanation is rejected. Version (d) uses the last ESPN play as game end, the prior `[0,10)` wall-clock minutes, in-game rows, each market's YES price/outcome, and the date scope including playoffs. Its paper-date sample is 958,727 trades. Restricting to regular-season games, the closer product-scope comparison has 659,214 trades across 334 games, versus the 327,473 reference used for the paper's near-expiry estimate. Splitting by ticker side gives 315,062 home-YES and 344,152 away-YES rows (333 games each), which suggests a possible market-side or trade-unit convention behind the approximate factor-of-two difference. This remains an unverified explanation: side-specific fitted curves differ, and the preprint does not publish a row-level count rule that resolves it. The combined regular-season isotonic α is 1.526 [1.311, 1.856], β=1.197 [1.090, 1.373], versus the reference α=1.516, β=1.182. This is a qualified curve-shape comparison, not an exact replication. Other candidate differences include market/date filters, source coverage, and timing. Quick checks and game-clustered intervals are reported in notes/RESULTS.md and `data/interim/phase5/phase5_quick_checks.json`.
 
 ## Phase 5 estimator weighting amendment (2026-10-22)
 
@@ -159,7 +159,7 @@ status is determined by the realized game path, including whether the trailing
 team ties. This applies to Kalshi and Polymarket Prelec fits and P* placebo fits,
 paired alpha differences, selection-formula calibration fits, 10–40¢ rows, and
 selection-gap decomposition rows. The numeric diagnostics remain in archived
-Phase 5 outputs and are explicitly labeled invalid in RESULTS.md; OT-excluded
+Phase 5 outputs and are explicitly labeled invalid in notes/RESULTS.md; OT-excluded
 rows/series have been removed from thesis tables and figures. No estimates were
 rerun.
 
@@ -405,4 +405,5 @@ These changes were made while preparing the submitted package. None changes a re
 1. `analysis/null_simulation_fair_pricing_2026_11_10.py` now runs without the raw panels. When they are absent it reuses the saved observed-season comparison values and labels them. A rerun from a clean copy reproduced every simulated estimate in the saved output exactly. The script also accepts `--seasons` and `--out` for a short check run.
 2. `analysis/verify_thesis_counts_2026_12_11.py` was added to recompute two descriptive numbers quoted in the thesis text that are not stored in the other outputs.
 3. Final edits to the thesis text corrected three statements to match the saved outputs: the five-minute paired interval (−9.95 to −4.26), the bootstrap draw counts by table, and the simulation's added-delay rule (last ten possessions of regulation and last three of each overtime). The NHL comparison in Section 6.8 now quotes the same-date NBA sample without the P* filter (3.77 and +6.55), as Section 5.4 describes.
-
+4. Working notes moved into `notes/` with an index, and their internal links were updated. The top-level README gained the thesis abstract, a repository map, and provenance rows for numbers quoted in the text outside the numbered tables.
+5. The caption of the earlier-pipeline table `tables/phase5/primary_estimand_band_tests.tex` and the string that generates it now say "Project-designated" where they said "Pre-specified", in line with `SPECIFICATION_STATUS.md`. No value in that table changed.

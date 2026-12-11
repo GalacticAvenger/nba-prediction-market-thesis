@@ -78,7 +78,7 @@ Describe the replicated curve as a result of a window anchored to the realized
 game end, and avoid attributing an error to Moshrefi's implementation. The
 selection and residual sections below give the methods and limits.
 
-Phases 1 through 4 were completed on 2026-10-21. Phase 5a's realized-end benchmark produces a similar fitted curvature but is not an exact replication because the paper's sample count cannot be reconciled. Phases 5b–5h are complete. Calibration fits are trade-weighted publication fits. For the project-designated final-five quiet outcome, game-weighting is the reported estimator; no dated protocol verifies when its exact estimator and filters were fixed. The separate 10–40¢ table retains first-entry as its headline under the earlier amendment and shows game- and trade-weighted sensitivities. The regenerated [weighting_sensitivity.tex](tables/phase5/weighting_sensitivity.tex) reports the project-designated game-weighted estimate; it reports first-entry upper bounds as a sensitivity and omits the old mismatched cost-band tests.
+Phases 1 through 4 were completed on 2026-10-21. Phase 5a's realized-end benchmark produces a similar fitted curvature but is not an exact replication because the paper's sample count cannot be reconciled. Phases 5b–5h are complete. Calibration fits are trade-weighted publication fits. For the project-designated final-five quiet outcome, game-weighting is the reported estimator; no dated protocol verifies when its exact estimator and filters were fixed. The separate 10–40¢ table retains first-entry as its headline under the earlier amendment and shows game- and trade-weighted sensitivities. The regenerated [weighting_sensitivity.tex](../tables/phase5/weighting_sensitivity.tex) reports the project-designated game-weighted estimate; it reports first-entry upper bounds as a sensitivity and omits the old mismatched cost-band tests.
 
 **Literature-positioning update (2026-10-22):** Moshrefi (2026) already reports
 expiry-related calibration changes in Kalshi sports markets, and a newly
@@ -124,7 +124,7 @@ Historical Kalshi fee PDFs downloaded from archived copies show the following sc
 | 2025-10-21 through 2026-02-04 | 2025-10-01 | `ceil_cent(0.07 × C × P × (1−P))` | `ceil_cent(0.0175 × C × P × (1−P))` |
 | 2026-02-05 through last observed in-play trade, 2026-06-13 ET (2026-06-14 UTC) | 2026-02-05 | same | same |
 
-Both dated schedules apply a cent ceiling to the fee for the trade/order and show the same taker and maker formulas. The current public series metadata in `data/raw/kalshi/series_KXNBAGAME_current.json` reports `quadratic_with_maker_fees`, multiplier 1, but that is a current value and does not establish its historical applicability. The archived PDFs available here do not list the series that were maker-fee eligible. Historical `KXNBAGAME` maker-fee status on each 2025–26 date, including its start date, remains unresolved; see [DEVIATIONS.md](DEVIATIONS.md). Trade timestamps are stored in UTC; the fee intervals above are expressed by Eastern calendar date.
+Both dated schedules apply a cent ceiling to the fee for the trade/order and show the same taker and maker formulas. The current public series metadata in `data/raw/kalshi/series_KXNBAGAME_current.json` reports `quadratic_with_maker_fees`, multiplier 1, but that is a current value and does not establish its historical applicability. The archived PDFs available here do not list the series that were maker-fee eligible. Historical `KXNBAGAME` maker-fee status on each 2025–26 date, including its start date, remains unresolved; see [DEVIATIONS.md](../DEVIATIONS.md). Trade timestamps are stored in UTC; the fee intervals above are expressed by Eastern calendar date.
 
 For the Phase 5f fee component, the large-size per-contract limit is the formula without material cent-rounding. The median regular-season trade size is 51 contracts. The table shows the cent-ceiling at an illustrative 50-contract size (maker amounts are conditional on historical maker-fee eligibility, which remains unresolved):
 
@@ -140,7 +140,7 @@ These are formula fee costs. The completed same-observation taker cost compariso
 
 - **ESPN summary API:** `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<ESPN_GAME_ID>` returned per-play `plays[].wallclock` values for the 2025–26 games noted above and game clock (`clock`), period, action text/type, team, and scores. The season summary-level `wallclockAvailable` flag is imperfect: it is true for 1,230 regular-season summaries, but actual play wall clocks are present for 1,231; the ingest now checks actual per-play fields and retains those timestamps. There are 1,235 regular-season summaries; four games have no per-play wall clocks. Of 85 playoff schedule games, four summary calls returned 404 and 81 returned plays with wall clocks.
 - **Training seasons:** ESPN summary PBP was cached for regular seasons 2015–16 through 2024–25 (5,587,782 action rows). Only game clock is retained for those seasons; wall-clock stamps are kept for 2025–26 only. ESPN does not expose explicit possession or `clock_running` fields in this summary response, so those fields remain null in the Phase 1 PBP files.
-- **NBA CDN:** the requested NBA CDN URL returned HTTP 403 in this environment even when retried with browser `User-Agent`, `Referer: https://www.nba.com/`, and `Origin: https://www.nba.com` headers. No CDN payload was ingested, so there is no independent timestamp agreement check yet. A locally runnable probe is included in [src/ingest_pbp.py](src/ingest_pbp.py): `python3 src/ingest_pbp.py --cdn-probe-game-id 0022500001`. It saves the raw JSON under `data/raw/nba_cdn/` if the local network allows it. If you can run it locally and it succeeds, Phase 2 can compare the two sources.
+- **NBA CDN:** the requested NBA CDN URL returned HTTP 403 in this environment even when retried with browser `User-Agent`, `Referer: https://www.nba.com/`, and `Origin: https://www.nba.com` headers. No CDN payload was ingested, so there is no independent timestamp agreement check yet. A locally runnable probe is included in [src/ingest_pbp.py](../src/ingest_pbp.py): `python3 src/ingest_pbp.py --cdn-probe-game-id 0022500001`. It saves the raw JSON under `data/raw/nba_cdn/` if the local network allows it. If you can run it locally and it succeeds, Phase 2 can compare the two sources.
 - **Timeouts:** ESPN action type `Full Timeout` supplies timeout onsets (13,266 regular-season and 894 playoff actions); the regular-season feed also includes four `Excess Timeout Technical` and one `Excess Timeout Turnover` entries. Phase 2 estimates restart time from the next live action and the game-clock difference; see below.
 
 ## Polymarket side-track checks
@@ -153,7 +153,7 @@ Checks used the Rockets–Thunder game event `nba-hou-okc-2025-10-21`, which has
 
 ## Questions and scope limits
 
-1. Four postponed ESPN records have no play data; Kalshi event tickers remain attached to the original scheduled dates. Some corresponding games were later played under different ESPN game IDs. They are excluded as requested; see [DEVIATIONS.md](DEVIATIONS.md).
+1. Four postponed ESPN records have no play data; Kalshi event tickers remain attached to the original scheduled dates. Some corresponding games were later played under different ESPN game IDs. They are excluded as requested; see [DEVIATIONS.md](../DEVIATIONS.md).
 2. NBA CDN access returned 403 even with browser headers. No user-run CDN data has been provided for source-to-source comparison.
 3. Historical KXNBAGAME maker-fee applicability and its start date remain unresolved.
 4. Possession sequence still has residual per-team errors, but it meets the revised majority-within-±3 target; Phase 3 compares validation performance with and without possession.
@@ -161,13 +161,13 @@ Checks used the Rockets–Thunder game event `nba-hou-okc-2025-10-21`, which has
 
 ## Reproducibility and source files
 
-Raw API responses are cached under `data/raw/`; interim parquet files are under `data/interim/`. Phase 1 ingest entry points are [src/ingest_kalshi.py](src/ingest_kalshi.py) and [src/ingest_pbp.py](src/ingest_pbp.py). `make all` currently runs Phases 1–4; run `make phase5` afterward to reproduce the Phase 5 analyses, figures, and tables from cached inputs. The Phase 5 preflight checks the Phase 4 panel/assignment, Phase 3 2025–26 P*, 2025–26 ESPN play-by-play, Polymarket season fills/map, and saved read-only Polymarket summary. The full cached target completed successfully on 2026-10-22 (exit code 0); no network fetches are in its recipes. It regenerates `weighting_sensitivity.tex` and related Phase 5 artifacts. PBP caches include seasons 2015–16 through 2025–26, but Kalshi and Polymarket market inputs cover only 2025–26; a prior-season extension needs new comparable market data. Phase 2 outputs are under `data/interim/phase2`. The archived fee PDFs used are `data/raw/kalshi/fees/2025-10-08.pdf`, `data/raw/kalshi/fees/2025-12-24.pdf`, `data/raw/kalshi/fees/2026-02-21.pdf`, and `data/raw/kalshi/fees/2026-06-12.pdf`. NBA schedule source: [2025–26 schedule release](https://pr.nba.com/2025-26-nba-regular-season-schedule/). Polymarket sources: [Data API](https://data.polymarket.com/), [US data guide](https://docs.polymarket.us/data-guide/overview), the V1 [`OrdersMatched` interface](https://github.com/Polymarket/ctf-exchange/blob/main/src/exchange/interfaces/ITrading.sol), and [V2 exchange source](https://github.com/Polymarket/ctf-exchange-v2/blob/main/src/exchange/interfaces/ITrading.sol).
+Raw API responses are cached under `data/raw/`; interim parquet files are under `data/interim/`. Phase 1 ingest entry points are [src/ingest_kalshi.py](../src/ingest_kalshi.py) and [src/ingest_pbp.py](../src/ingest_pbp.py). `make all` currently runs Phases 1–4; run `make phase5` afterward to reproduce the Phase 5 analyses, figures, and tables from cached inputs. The Phase 5 preflight checks the Phase 4 panel/assignment, Phase 3 2025–26 P*, 2025–26 ESPN play-by-play, Polymarket season fills/map, and saved read-only Polymarket summary. The full cached target completed successfully on 2026-10-22 (exit code 0); no network fetches are in its recipes. It regenerates `weighting_sensitivity.tex` and related Phase 5 artifacts. PBP caches include seasons 2015–16 through 2025–26, but Kalshi and Polymarket market inputs cover only 2025–26; a prior-season extension needs new comparable market data. Phase 2 outputs are under `data/interim/phase2`. The archived fee PDFs used are `data/raw/kalshi/fees/2025-10-08.pdf`, `data/raw/kalshi/fees/2025-12-24.pdf`, `data/raw/kalshi/fees/2026-02-21.pdf`, and `data/raw/kalshi/fees/2026-06-12.pdf`. NBA schedule source: [2025–26 schedule release](https://pr.nba.com/2025-26-nba-regular-season-schedule/). Polymarket sources: [Data API](https://data.polymarket.com/), [US data guide](https://docs.polymarket.us/data-guide/overview), the V1 [`OrdersMatched` interface](https://github.com/Polymarket/ctf-exchange/blob/main/src/exchange/interfaces/ITrading.sol), and [V2 exchange source](https://github.com/Polymarket/ctf-exchange-v2/blob/main/src/exchange/interfaces/ITrading.sol).
 
 ## Phase 2: Match and timing diagnostics
 
 ### Standings sample and trade census
 
-ESPN has 1,235 `season_type=2` records. I removed the non-standings NBA Cup final (San Antonio at New York, ESPN `401809839`) and four postponed records with zero PBP plays. The resulting standings schedule has **1,230 games, with exactly 82 games for each of the 30 franchises**. The official NBA schedule announcement distinguishes the 1,230-game regular season from the Cup championship, which does not count in the standings. The four postponed records are documented in [DEVIATIONS.md](DEVIATIONS.md).
+ESPN has 1,235 `season_type=2` records. I removed the non-standings NBA Cup final (San Antonio at New York, ESPN `401809839`) and four postponed records with zero PBP plays. The resulting standings schedule has **1,230 games, with exactly 82 games for each of the 30 franchises**. The official NBA schedule announcement distinguishes the 1,230-game regular season from the Cup championship, which does not count in the standings. The four postponed records are documented in [DEVIATIONS.md](../DEVIATIONS.md).
 
 The analysis universe is the 1,230 standings games. Kalshi markets matched to 1,229 of those games; one completed Golden State–Minnesota game (`401857824`) is not matched to the Kalshi market keyed to its postponed Jan. 24 fixture. The observed in-play census is **1,220 distinct regular-season games with at least one non-block Kalshi trade during play** (23,072,381 rows), or 99.2% of the standings universe. The count includes only trades between the first and last ESPN play timestamps; no in-play window is guessed for postponed markets. The GSW–MIN postponed-market mapping is a conservative omission described in DEVIATIONS. Playoffs remain robustness-only: 77 matched games have usable ESPN wall clocks, and 77 have at least one in-play Kalshi trade.
 
@@ -175,7 +175,7 @@ The analysis universe is the 1,230 standings games. Kalshi markets matched to 1,
 
 Across non-block trades, I grouped each market into non-overlapping UTC 5-second buckets and retained buckets with at least one YES-taker and one NO-taker. In **1,595,888 buckets**, mean YES-price was higher for YES takers in **95.03%**, tied in 2.27%, and lower in 2.69%. This sharper within-market test supports the direction that YES takers pay higher YES prices than NO takers in the same short window.
 
-I also sampled up to 100 trades per market across 2,594 markets and compared trade YES-price with the matching one-minute candle close: YES-taker price versus `yes_ask.close`, and NO-taker price versus `yes_bid.close`. Of 259,247 matched trade/candle observations, the median absolute distance was 1¢; 68.7% were within 1¢ and 79.8% within 2¢. This is a coarse minute-close check, not a contemporaneous best-quote reconstruction. Results are saved in `data/interim/phase2/kalshi_candle_close_check.json` and can be regenerated with [src/validate_phase2_candles.py](src/validate_phase2_candles.py).
+I also sampled up to 100 trades per market across 2,594 markets and compared trade YES-price with the matching one-minute candle close: YES-taker price versus `yes_ask.close`, and NO-taker price versus `yes_bid.close`. Of 259,247 matched trade/candle observations, the median absolute distance was 1¢; 68.7% were within 1¢ and 79.8% within 2¢. This is a coarse minute-close check, not a contemporaneous best-quote reconstruction. Results are saved in `data/interim/phase2/kalshi_candle_close_check.json` and can be regenerated with [src/validate_phase2_candles.py](../src/validate_phase2_candles.py).
 
 ### ESPN timestamp quality, clock-running state, and alignment
 
@@ -205,15 +205,15 @@ The October test market was completely paginated, but only one Data API row fall
 
 For each made field goal with usable ESPN wall time, I compared the scoring team's YES-contract trades: the last price in the 10 seconds before the ESPN stamp against the last prior trade at or before the start of that 10-second interval. A ≥0.5¢ price change occurred before the ESPN stamp for 54,697 of 72,361 matched shots (75.6%). Among those movers, median lead was 7.82 seconds (90th percentile 9.74 seconds); median absolute movement was 1¢ (mean 1.28¢). This is a coarse movement diagnostic, not event attribution or a response-onset estimate: other actions/trading can move prices in the interval. It was not used to fit or change offsets; it only contextualizes the 5-second quiet-window buffer. See `data/interim/phase2/kalshi_made_shot_lead.json`.
 
-The corrected ESPN clock parser accepts both `M:SS` and decimal seconds below one minute. All cached PBP parquet batches were rebuilt from raw local summaries. This adds usable clock observations for the last minute and restores the full 2025–26 per-second game-clock grid. The constant-lag limitation and parser repair are also recorded in [DEVIATIONS.md](DEVIATIONS.md).
+The corrected ESPN clock parser accepts both `M:SS` and decimal seconds below one minute. All cached PBP parquet batches were rebuilt from raw local summaries. This adds usable clock observations for the last minute and restores the full 2025–26 per-second game-clock grid. The constant-lag limitation and parser repair are also recorded in [DEVIATIONS.md](../DEVIATIONS.md).
 
 ## Phase 3: Win-probability benchmark P*
 
 ### Design and model selection
 
-The benchmark uses only game states and outcomes from standings regular-season games, with NBA Cup finals removed. It has no market prices or betting lines. Selection trains on 2015–16 through 2023–24 (10,749 games) and holds out all 1,230 games in 2024–25. Late-window definitions in the code use the shared `is_final_regulation_window` predicate in [src/game_windows.py](src/game_windows.py).
+The benchmark uses only game states and outcomes from standings regular-season games, with NBA Cup finals removed. It has no market prices or betting lines. Selection trains on 2015–16 through 2023–24 (10,749 games) and holds out all 1,230 games in 2024–25. Late-window definitions in the code use the shared `is_final_regulation_window` predicate in [src/game_windows.py](../src/game_windows.py).
 
-**Model choice follows final-five holdout Brier**, because P* is used late in games. Among no-possession candidates, monotone LightGBM is best: holdout final-five Brier 0.063906, versus 0.064237 for spline logistic. LightGBM with possession scores 0.063649, an absolute gain of only 0.000257. Given the residual possession reconstruction error and this negligible increment, possession is treated as a broken/low-value feature for the main pipeline; the no-possession LightGBM is primary, while LightGBM with possession and spline logistic remain robustness specifications. This selection-rule change is recorded in [DEVIATIONS.md](DEVIATIONS.md). No 2025–26 outcome was used to tune or select a model.
+**Model choice follows final-five holdout Brier**, because P* is used late in games. Among no-possession candidates, monotone LightGBM is best: holdout final-five Brier 0.063906, versus 0.064237 for spline logistic. LightGBM with possession scores 0.063649, an absolute gain of only 0.000257. Given the residual possession reconstruction error and this negligible increment, possession is treated as a broken/low-value feature for the main pipeline; the no-possession LightGBM is primary, while LightGBM with possession and spline logistic remain robustness specifications. This selection-rule change is recorded in [DEVIATIONS.md](../DEVIATIONS.md). No 2025–26 outcome was used to tune or select a model.
 
 The selected LightGBM was refit on all ten training seasons through 2024–25, then scored on 2025–26. The 2025–26 output has 1,230 games and 3,565,982 one-second states. Its Brier is 0.163951 overall and 0.059547 in the final five regulation minutes (370,230 states, all 1,230 games). On those same held-out states, the possession model's Brier is 0.059380 and spline logistic is 0.059762; the possession increment is only 0.000166. These are state-weighted out-of-sample diagnostics, not game-clustered inference.
 
@@ -315,7 +315,7 @@ Version (d) uses each traded market's YES price and its own YES/no settlement ou
 
 Candidate explanations for the sample-size difference are recorded in DEVIATIONS.md. No further investigation of the discrepancy was performed.
 
-Reproducible estimates and binned curves are in `data/interim/phase5/phase5a_bootstrap.json`, `data/interim/phase5/phase5a_bootstrap_bins.csv`, and [src/phase5a.py](src/phase5a.py). The separate post-game archive manifest is `data/interim/phase5/post_game_trades/manifest.json`.
+Reproducible estimates and binned curves are in `data/interim/phase5/phase5a_bootstrap.json`, `data/interim/phase5/phase5a_bootstrap_bins.csv`, and [src/phase5a.py](../src/phase5a.py). The separate post-game archive manifest is `data/interim/phase5/post_game_trades/manifest.json`.
 
 
 ## Phase 5a quick checks
@@ -390,11 +390,11 @@ For the secondary mid analysis, both trade-inferred sides must be observed withi
 
 For candle validation, 5,009,482 late-window rows had a comparable candle quote range; both inferred sides were within the respective one-minute candle bid/ask OHLC ranges, allowing one cent tolerance, on 3,637,365 rows (72.61%). Candles did not supply quotes to the five-second mid estimate. The full analysis outputs are in `data/interim/phase5/phase5_main.json`, with the primary trade sample in `data/interim/phase5/phase5_primary_trades.parquet`.
 
-**Phase 5 is complete.** The read-only Polymarket season calibration and selection summaries are integrated. The cached maker/taker identity join is unambiguous by transaction hash, with sampled V1/V2 receipt checks, but the data do not contain complete wallet balance transitions. Registered position-conditioned Phase 6 mechanism tests were therefore not run; see [DEVIATIONS.md](DEVIATIONS.md).
+**Phase 5 is complete.** The read-only Polymarket season calibration and selection summaries are integrated. The cached maker/taker identity join is unambiguous by transaction hash, with sampled V1/V2 receipt checks, but the data do not contain complete wallet balance transitions. Registered position-conditioned Phase 6 mechanism tests were therefore not run; see [DEVIATIONS.md](../DEVIATIONS.md).
 
 ## Phase 5 outcome-selection diagnostics (before Phase 6)
 
-Trade counts below are for the 2025–26 regular season unless stated otherwise. Prelec fits use one-cent bins and game-clustered 2,000-draw CIs. The full raw and isotonic fit output is in `data/interim/phase5/phase5_outcome_selection.json`; the reproducible script is [phase5_outcome_selection.py](src/phase5_outcome_selection.py).
+Trade counts below are for the 2025–26 regular season unless stated otherwise. Prelec fits use one-cent bins and game-clustered 2,000-draw CIs. The full raw and isotonic fit output is in `data/interim/phase5/phase5_outcome_selection.json`; the reproducible script is [phase5_outcome_selection.py](../src/phase5_outcome_selection.py).
 
 ### Market-free P* placebo
 
@@ -459,25 +459,25 @@ No position-conditioned Phase 6 wallet mechanism analysis was performed because 
 
 ## Consolidated Phase 5 publication summary (including read-only Polymarket outputs)
 
-All confidence intervals below are 95% game-cluster bootstrap intervals (2,000 draws) unless a row is explicitly descriptive. This section supersedes the earlier knowable-window estimate, the preliminary 10–40¢ table, and the earlier final-10 quiet overpricing paragraph. The publication analysis script is [src/phase5_publication.py](src/phase5_publication.py); its numeric output is [phase5_publication_summary.json](data/interim/phase5/phase5_publication_summary.json). The analysis covered 23,072,360 panel rows, with 0 selected-team assignment mismatches, 0 duplicate market-trade keys, and 0 mismatches across 520,103 audited outcome joins.
+All confidence intervals below are 95% game-cluster bootstrap intervals (2,000 draws) unless a row is explicitly descriptive. This section supersedes the earlier knowable-window estimate, the preliminary 10–40¢ table, and the earlier final-10 quiet overpricing paragraph. The publication analysis script is [src/phase5_publication.py](../src/phase5_publication.py); its numeric output is [phase5_publication_summary.json](../data/interim/phase5/phase5_publication_summary.json). The analysis covered 23,072,360 panel rows, with 0 selected-team assignment mismatches, 0 duplicate market-trade keys, and 0 mismatches across 520,103 audited outcome joins.
 
 **Correction:** all overtime-excluded estimates are invalid for inference because OT status depends on the realized outcome path. They are excluded from thesis tables and figures; any retained numerical mention is explicitly labeled invalid. The selection-gap decomposition is market-only because its price bands are defined by market price; P* calibration remains in the separate P*-binned placebo fits.
 
 ### Figures and tables
 
-Figures: [project-designated quiet-stoppage estimate and cost sensitivity](figures/phase5/quiet_stoppage_estimate_cost_sensitivity.pdf), [paired window contrast](figures/phase5/paired_window_contrast.png), [game-level paired-difference distribution](figures/phase5/paired_window_difference_ecdf.png), [Kalshi/Polymarket calibration curves](figures/phase5/calibration_market_vs_pstar.pdf), [Kalshi/Polymarket Prelec α by window](figures/phase5/prelec_alpha_by_window.pdf), [wall-time distribution](figures/phase5/longshot_wall_time_distribution.pdf), and [5c response / 5e drift](figures/phase5/event_response_and_drift.pdf).
+Figures: [project-designated quiet-stoppage estimate and cost sensitivity](../figures/phase5/quiet_stoppage_estimate_cost_sensitivity.pdf), [paired window contrast](../figures/phase5/paired_window_contrast.png), [game-level paired-difference distribution](../figures/phase5/paired_window_difference_ecdf.png), [Kalshi/Polymarket calibration curves](../figures/phase5/calibration_market_vs_pstar.pdf), [Kalshi/Polymarket Prelec α by window](../figures/phase5/prelec_alpha_by_window.pdf), [wall-time distribution](../figures/phase5/longshot_wall_time_distribution.pdf), and [5c response / 5e drift](../figures/phase5/event_response_and_drift.pdf).
 
-Tables: [5a replication](tables/phase5/replication_5a_d.tex), [P* placebo fits](tables/phase5/pstar_placebo.tex), [wall time and overtime](tables/phase5/mechanism_walltime_overtime.tex), [primary estimand and fee bands](tables/phase5/primary_estimand_band_tests.tex), [paired residuals](tables/phase5/paired_residuals.tex), and [Moshrefi 10–40¢ claim](tables/phase5/moshrefi_10_40_claim.tex), [weighting sensitivity](tables/phase5/weighting_sensitivity.tex), and [Kalshi/Polymarket mechanism comparison](tables/phase5/mechanism_platform_comparison.tex).
+Tables: [5a replication](../tables/phase5/replication_5a_d.tex), [P* placebo fits](../tables/phase5/pstar_placebo.tex), [wall time and overtime](../tables/phase5/mechanism_walltime_overtime.tex), [primary estimand and fee bands](../tables/phase5/primary_estimand_band_tests.tex), [paired residuals](../tables/phase5/paired_residuals.tex), and [Moshrefi 10–40¢ claim](../tables/phase5/moshrefi_10_40_claim.tex), [weighting sensitivity](../tables/phase5/weighting_sensitivity.tex), and [Kalshi/Polymarket mechanism comparison](../tables/phase5/mechanism_platform_comparison.tex).
 
 ### Estimator comparisons
 
-For every 10–40¢ window and both sources, the linked table headlines first-entry estimates and shows project-designated game-weighted and pooled trade-weighted sensitivity columns for win rate and Y−p, with counts and 95% game-clustered CIs. The primary and final-10 quiet rows report A=p−Y in the same order. Knowable calibration has 36 rows: nine bins × two probability sources × trade-weighted/first-entry; each row includes mean P, observed Y, trade/game counts, and game-clustered 95% CIs. Source: [weighting_sensitivity.tex](tables/phase5/weighting_sensitivity.tex), [phase5_weighting_estimators.csv](data/interim/phase5/phase5_weighting/phase5_weighting_estimators.csv), and `data/interim/phase5/phase5_weighting/phase5_knowable_weighting_bins.csv`. The weighting amendment is recorded in [DEVIATIONS.md](DEVIATIONS.md).
+For every 10–40¢ window and both sources, the linked table headlines first-entry estimates and shows project-designated game-weighted and pooled trade-weighted sensitivity columns for win rate and Y−p, with counts and 95% game-clustered CIs. The primary and final-10 quiet rows report A=p−Y in the same order. Knowable calibration has 36 rows: nine bins × two probability sources × trade-weighted/first-entry; each row includes mean P, observed Y, trade/game counts, and game-clustered 95% CIs. Source: [weighting_sensitivity.tex](../tables/phase5/weighting_sensitivity.tex), [phase5_weighting_estimators.csv](../data/interim/phase5/phase5_weighting/phase5_weighting_estimators.csv), and `data/interim/phase5/phase5_weighting/phase5_knowable_weighting_bins.csv`. The weighting amendment is recorded in [DEVIATIONS.md](../DEVIATIONS.md).
 
 ### 5a qualified benchmark comparison and calibration fits
 
-The replication table compares the 327,473 near-expiry reference count and reported α=1.516, β=1.182 with our requested (d) market-YES fits. In the paper-date window including playoffs, our sample has N=958,727 / 394 games, α=1.479 [1.112, 2.202], β=1.276 [1.067, 1.636]. The closer regular-season-only paper-date sample has N=659,214 / 334 games; full 2025–26 regular season has N=2,524,781 / 1,202 games, α=1.526 [1.311, 1.856], β=1.197 [1.090, 1.373]. The paper-date one-side sensitivities are documented above and in `data/interim/phase5/phase5a_market_side_sensitivity.json`. The raw and isotonic fits and intervals are in [phase5_publication_summary.json](data/interim/phase5/phase5_publication_summary.json) and the table above.
+The replication table compares the 327,473 near-expiry reference count and reported α=1.516, β=1.182 with our requested (d) market-YES fits. In the paper-date window including playoffs, our sample has N=958,727 / 394 games, α=1.479 [1.112, 2.202], β=1.276 [1.067, 1.636]. The closer regular-season-only paper-date sample has N=659,214 / 334 games; full 2025–26 regular season has N=2,524,781 / 1,202 games, α=1.526 [1.311, 1.856], β=1.197 [1.090, 1.373]. The paper-date one-side sensitivities are documented above and in `data/interim/phase5/phase5a_market_side_sensitivity.json`. The raw and isotonic fits and intervals are in [phase5_publication_summary.json](../data/interim/phase5/phase5_publication_summary.json) and the table above.
 
-P* has only regular-season Phase 4 panel coverage for the paper-date subset: 659,214 trades / 334 games, versus the market sample's 958,727 / 394; the 60 postseason games (299,513 market trades) have no P* estimates. The matched available market/P* paper-date fits are α=1.674 [1.125, 2.499] and 1.507 [1.190, 4.816], respectively. For full-season (d), market α=1.526 [1.312, 1.851], P* α=1.482 [1.316, 1.703]. The no-overtime fits—market α=1.503 [1.282, 1.807], P* α=1.360 [1.222, 1.568]—are invalid for inference because OT status is outcome-dependent and are omitted from thesis tables/figures. Corrected knowable window: market α=1.162 [1.014, 1.373], P* α=1.025 [0.908, 1.192]. Final 2 minutes: market α=1.114 [0.930, 1.362], P* α=1.109 [0.953, 1.311]. Final 5: market α=1.053 [0.917, 1.214], P* α=0.990 [0.877, 1.121]. Final 10: market α=1.042 [0.931, 1.176], P* α=0.945 [0.849, 1.057]. Fit counts and β estimates are in [pstar_placebo.tex](tables/phase5/pstar_placebo.tex); complete raw/isotonic α and β intervals are in [phase5_publication_summary.json](data/interim/phase5/phase5_publication_summary.json).
+P* has only regular-season Phase 4 panel coverage for the paper-date subset: 659,214 trades / 334 games, versus the market sample's 958,727 / 394; the 60 postseason games (299,513 market trades) have no P* estimates. The matched available market/P* paper-date fits are α=1.674 [1.125, 2.499] and 1.507 [1.190, 4.816], respectively. For full-season (d), market α=1.526 [1.312, 1.851], P* α=1.482 [1.316, 1.703]. The no-overtime fits—market α=1.503 [1.282, 1.807], P* α=1.360 [1.222, 1.568]—are invalid for inference because OT status is outcome-dependent and are omitted from thesis tables/figures. Corrected knowable window: market α=1.162 [1.014, 1.373], P* α=1.025 [0.908, 1.192]. Final 2 minutes: market α=1.114 [0.930, 1.362], P* α=1.109 [0.953, 1.311]. Final 5: market α=1.053 [0.917, 1.214], P* α=0.990 [0.877, 1.121]. Final 10: market α=1.042 [0.931, 1.176], P* α=0.945 [0.849, 1.057]. Fit counts and β estimates are in [pstar_placebo.tex](../tables/phase5/pstar_placebo.tex); complete raw/isotonic α and β intervals are in [phase5_publication_summary.json](../data/interim/phase5/phase5_publication_summary.json).
 
 ### Corrected knowable-window calibration
 
@@ -506,7 +506,7 @@ The corrected in-game-only knowable sample has 2,615,732 trades / 1,210 games. M
 
 ### Primary estimates, residuals, and fee bands
 
-The project-designated outcome estimate is the **game-weighted** final-five quiet longshot estimate; its exact specification chronology is unverified: A_market=price−Y is 0.02332 [−0.00527, 0.04937], across 309,318 trades / 390 games; two-sided bootstrap p(A=0)=0.0965 and one-sided 95% upper bound is 0.04513. A_P*=P*−Y is 0.04398 [0.01493, 0.07137], as a benchmark sensitivity. The trade-weighted and first-entry estimates are sensitivities. The final-ten quiet sample is secondary (520,103 trades / 622 games): A_market=0.02321 [0.00110, 0.04352]; A_P*=0.03513 [0.01301, 0.05609]. The paired price−P* figures previously displayed for market-price bands are UNINTERPRETABLE and removed from thesis tables because the bands condition on market value. P* and market outcomes are folded to the same selected-team contract side. Source: [paired_residuals.tex](tables/phase5/paired_residuals.tex).
+The project-designated outcome estimate is the **game-weighted** final-five quiet longshot estimate; its exact specification chronology is unverified: A_market=price−Y is 0.02332 [−0.00527, 0.04937], across 309,318 trades / 390 games; two-sided bootstrap p(A=0)=0.0965 and one-sided 95% upper bound is 0.04513. A_P*=P*−Y is 0.04398 [0.01493, 0.07137], as a benchmark sensitivity. The trade-weighted and first-entry estimates are sensitivities. The final-ten quiet sample is secondary (520,103 trades / 622 games): A_market=0.02321 [0.00110, 0.04352]; A_P*=0.03513 [0.01301, 0.05609]. The paired price−P* figures previously displayed for market-price bands are UNINTERPRETABLE and removed from thesis tables because the bands condition on market value. P* and market outcomes are folded to the same selected-team contract side. Source: [paired_residuals.tex](../tables/phase5/paired_residuals.tex).
 
 ### Constant timestamp-offset sensitivity
 
@@ -514,21 +514,21 @@ Phase 4 was rebuilt after shifting ESPN event, timeout, and quarter-break wall t
 
 Same-observation primary cost comparison: 251,686/309,318 trades (81.37%) have valid five-second quotes, in 376/390 games (96.41%). The full-sample game-weighted fee components are 0.671 points [0.644, 0.696] for large-size taker fees and 0.714 [0.687, 0.741] using per-row observed-size cent rounding; maker-formula components are 0.168 [0.161, 0.174] and 0.227 [0.219, 0.236], respectively. The observed-size calculation rounds each trade row as if it were one fee-assessed order; that is a conservative per-trade approximation, not an observed fee, because the data do not prove that a row equals an order and one order may produce several fills.
 
-On the quote-valid rows, game-weighted A=0.02235 [−0.00546, 0.04894]. Mean half-spread is 0.00416 [0.00399, 0.00434]. At large size, the same-observation taker band is 0.01080 [0.01051, 0.01110], and A−cost is 0.01154 [−0.01616, 0.03820] (one-sided p=0.2065). At observed per-row size, the band is 0.01123 [0.01092, 0.01154], and net is 0.01112 [−0.01657, 0.03780] (p=0.2165). The full-sample maker-formula band is 0.00168 [0.00161, 0.00174] and its conditional net p-value is 0.0520; historical KXNBAGAME maker-fee eligibility remains unresolved. All CIs and net inference use paired game-cluster bootstrap resamples; costs are counterfactual per-contract comparisons, not realized strategy P&L. Final-ten estimates remain secondary. See [phase5_primary_costs.json](data/interim/phase5/phase5_primary_costs.json) and [primary_estimand_band_tests.tex](tables/phase5/primary_estimand_band_tests.tex).
+On the quote-valid rows, game-weighted A=0.02235 [−0.00546, 0.04894]. Mean half-spread is 0.00416 [0.00399, 0.00434]. At large size, the same-observation taker band is 0.01080 [0.01051, 0.01110], and A−cost is 0.01154 [−0.01616, 0.03820] (one-sided p=0.2065). At observed per-row size, the band is 0.01123 [0.01092, 0.01154], and net is 0.01112 [−0.01657, 0.03780] (p=0.2165). The full-sample maker-formula band is 0.00168 [0.00161, 0.00174] and its conditional net p-value is 0.0520; historical KXNBAGAME maker-fee eligibility remains unresolved. All CIs and net inference use paired game-cluster bootstrap resamples; costs are counterfactual per-contract comparisons, not realized strategy P&L. Final-ten estimates remain secondary. See [phase5_primary_costs.json](../data/interim/phase5/phase5_primary_costs.json) and [primary_estimand_band_tests.tex](../tables/phase5/primary_estimand_band_tests.tex).
 
 ### 10–40¢ weighting sensitivity
 
-The band is defined by market price; P* is evaluated on those same trades. Values below are 95% game-cluster bootstrap CIs. Estimators, counts, and estimates for (d), knowable, final 2, final 5, primary final-5 quiet, and final-10 quiet are in [weighting_sensitivity.tex](tables/phase5/weighting_sensitivity.tex) and [phase5_weighting_estimators.csv](data/interim/phase5/phase5_weighting/phase5_weighting_estimators.csv). Here “trade” is pooled trade-weighted, “game” equally weights games, and “first” uses each game's first eligible trade.
+The band is defined by market price; P* is evaluated on those same trades. Values below are 95% game-cluster bootstrap CIs. Estimators, counts, and estimates for (d), knowable, final 2, final 5, primary final-5 quiet, and final-10 quiet are in [weighting_sensitivity.tex](../tables/phase5/weighting_sensitivity.tex) and [phase5_weighting_estimators.csv](../data/interim/phase5/phase5_weighting/phase5_weighting_estimators.csv). Here “trade” is pooled trade-weighted, “game” equally weights games, and “first” uses each game's first eligible trade.
 
 Knowable-window calibration bins for trade-weighted and first-entry observations, including trade/game counts, mean probability, observed frequency, and 95% clustered intervals, are in `data/interim/phase5/phase5_weighting/phase5_knowable_weighting_bins.csv`. The full knowable sample contains 2,615,732 trades / 1,210 games.
 
-First-entry sensitivity estimates (95% two-sided CI; one-sided 95% upper bound): primary final-five quiet A_market=.01154 [−.01918,.04136]; U=.03729; A_P*=.02418 [−.00640,.05465]; U=.05023. Final-ten quiet A_market=.01613 [−.00671,.03880]; U=.03590; A_P*=.02182 [−.00223,.04476]; U=.04247. These are sensitivity estimates, not the project-designated game-weighted outcome estimate. The regenerated [weighting_sensitivity.tex](tables/phase5/weighting_sensitivity.tex) shows these first-entry upper bounds separately; its prior first-entry-primary caption and cost tests with mismatched quote coverage have been removed. The separate 10–40¢ table still headlines first-entry by the earlier estimator amendment.
+First-entry sensitivity estimates (95% two-sided CI; one-sided 95% upper bound): primary final-five quiet A_market=.01154 [−.01918,.04136]; U=.03729; A_P*=.02418 [−.00640,.05465]; U=.05023. Final-ten quiet A_market=.01613 [−.00671,.03880]; U=.03590; A_P*=.02182 [−.00223,.04476]; U=.04247. These are sensitivity estimates, not the project-designated game-weighted outcome estimate. The regenerated [weighting_sensitivity.tex](../tables/phase5/weighting_sensitivity.tex) shows these first-entry upper bounds separately; its prior first-entry-primary caption and cost tests with mismatched quote coverage have been removed. The separate 10–40¢ table still headlines first-entry by the earlier estimator amendment.
 
 ### Selection diagnostics and mechanisms
 
-For final-three-minute longshots at 0.05–0.20, Y=1 rows: 118,673 trades / 114 games; mean wall time to last ESPN play 17.95 minutes; median 16.88; 29 OT games / 25.4%. Y=0: 1,079,970 / 555; mean 11.52; median 7.95; 38 OT games / 6.8%. These descriptive counts and moments are in [mechanism_walltime_overtime.tex](tables/phase5/mechanism_walltime_overtime.tex); the distribution is plotted with the x-axis shown through 60 minutes and counts above 60 minutes labeled in [longshot_wall_time_distribution.pdf](figures/phase5/longshot_wall_time_distribution.pdf).
+For final-three-minute longshots at 0.05–0.20, Y=1 rows: 118,673 trades / 114 games; mean wall time to last ESPN play 17.95 minutes; median 16.88; 29 OT games / 25.4%. Y=0: 1,079,970 / 555; mean 11.52; median 7.95; 38 OT games / 6.8%. These descriptive counts and moments are in [mechanism_walltime_overtime.tex](../tables/phase5/mechanism_walltime_overtime.tex); the distribution is plotted with the x-axis shown through 60 minutes and counts above 60 minutes labeled in [longshot_wall_time_distribution.pdf](../figures/phase5/longshot_wall_time_distribution.pdf).
 
-Within final-three-minute longshots at .05–.20, P* gap for trades inside (d): N=736,299 / 473 games, Y−market=−.06514 [−.07680, −.05185], Y−P*=−.09393 [−.10591, −.08113]. Outside (d): N=462,342 / 330, Y−market=.03336 [−.00362, .07388], Y−P*=.00828 [−.02819, .04753]. Source: [phase5_publication_summary.json](data/interim/phase5/phase5_publication_summary.json).
+Within final-three-minute longshots at .05–.20, P* gap for trades inside (d): N=736,299 / 473 games, Y−market=−.06514 [−.07680, −.05185], Y−P*=−.09393 [−.10591, −.08113]. Outside (d): N=462,342 / 330, Y−market=.03336 [−.00362, .07388], Y−P*=.00828 [−.02819, .04753]. Source: [phase5_publication_summary.json](../data/interim/phase5/phase5_publication_summary.json).
 
 Dose response uses final-three regulation-minute trades, in-game only, 0.03–0.97 market quotes, grouped by wall minutes to last ESPN play. Estimates are game-weighted with 95% game-cluster CIs. P* and Y are folded to the same longshot side: P* is kept when selected-contract price ≤.5 and complemented when it is >.5. Source: `data/interim/phase5/phase5_dose_response.csv`.
 
@@ -545,7 +545,7 @@ Dose response uses final-three regulation-minute trades, in-game only, 0.03–0.
 | 20+ | Longshot | 436,589 / 88 | .1027 [.0249, .1840] | .0857 [.0110, .1637] |
 | 20+ | Favorite | 436,589 / 88 | −.1027 [−.1840, −.0249] | −.0857 [−.1637, −.0110] |
 
-5c event-response paths (mean response; event count) for tau bins 0–5, 5–15, 15–30, 30–60, and 60–120 seconds: running clock = .000602 (2,486), .000600 (1,843), −.003633 (388), −.003942 (132), −.006003 (46); followed by timeout = .001350 (1,983), .000629 (2,007), −.000175 (2,006), −.000294 (2,011), .000055 (2,011). Source: `data/interim/phase5/phase5c_decay_fits.csv` for fitted stratum results and [phase5_publication_summary.json](data/interim/phase5/phase5_publication_summary.json) for pooled paths.
+5c event-response paths (mean response; event count) for tau bins 0–5, 5–15, 15–30, 30–60, and 60–120 seconds: running clock = .000602 (2,486), .000600 (1,843), −.003633 (388), −.003942 (132), −.006003 (46); followed by timeout = .001350 (1,983), .000629 (2,007), −.000175 (2,006), −.000294 (2,011), .000055 (2,011). Source: `data/interim/phase5/phase5c_decay_fits.csv` for fitted stratum results and [phase5_publication_summary.json](../data/interim/phase5/phase5_publication_summary.json) for pooled paths.
 
 5e pooled oriented drift is in price points per contract: final 5, horizons 5/15/30/60 seconds = .000037 [−.000093,.000175] (683 games), .000064 [−.000239,.000384] (680), .000011 [−.000576,.000609] (671), −.000063 [−.001238,.001032] (639); final 10 = .000020 [−.000058,.000106] (1,032), .000059 [−.000130,.000267] (1,028), .000070 [−.000252,.000400] (1,018), .000052 [−.000552,.000691] (985). Source: `data/interim/phase5/phase5e_drift.csv`.
 
@@ -554,17 +554,17 @@ No position-conditioned Phase 6c wallet mechanism analysis was run; the read-onl
 
 ### Read-only Polymarket integration
 
-The Phase 6 summary `data/interim/phase6/polymarket_selection_summary.json` was read without modification. The reproducible overlay is [src/phase5_polymarket_overlay.py](src/phase5_polymarket_overlay.py). The calibration figure now overlays Polymarket market and P* curves on the Kalshi figure; Polymarket bin-level game-cluster intervals are not present in the supplied summary, so the figure uses game-clustered 95% bands for both venues, computed from the read-only fill-level parquet. Each panel uses one coordinate across venues: own-token/market-YES for (d), and seed-17 selected-team for final 5. Bins and intervals are in `data/interim/phase5/phase5_calibration_common_coordinates.csv`; validation is `data/interim/phase5/phase5_calibration_common_coordinates_validation.json`. The α figure shows both platforms with game-clustered 95% intervals.
+The Phase 6 summary `data/interim/phase6/polymarket_selection_summary.json` was read without modification. The reproducible overlay is [src/phase5_polymarket_overlay.py](../src/phase5_polymarket_overlay.py). The calibration figure now overlays Polymarket market and P* curves on the Kalshi figure; Polymarket bin-level game-cluster intervals are not present in the supplied summary, so the figure uses game-clustered 95% bands for both venues, computed from the read-only fill-level parquet. Each panel uses one coordinate across venues: own-token/market-YES for (d), and seed-17 selected-team for final 5. Bins and intervals are in `data/interim/phase5/phase5_calibration_common_coordinates.csv`; validation is `data/interim/phase5/phase5_calibration_common_coordinates_validation.json`. The α figure shows both platforms with game-clustered 95% intervals.
 
-The P* placebo table now places Kalshi and Polymarket fits side by side. Full-season (d) Polymarket fits: market α=1.541 [1.313, 1.852], β=1.196; P* α=1.497 [1.339, 1.723], β=1.189; 389,439 maker fills / 1,201 games. The Polymarket no-overtime market α=1.515 [1.296, 1.845], β=1.177, and P* α=1.381 [1.245, 1.582], β=1.125 (351,414 / 1,148) are invalid for inference because OT status depends on the realized outcome path; omitted from thesis tables/figures. Knowable: market α=1.115 [0.943, 1.358], β=.989; P* α=1.028 [.891, 1.218], β=.953; 402,173 / 1,201. Final 2: market α=1.116 [.919, 1.405], β=1.001; P* α=1.170 [.999, 1.434], β=.975; 389,153 / 1,191. Final 3: market α=1.086 [.917, 1.328], β=.972; P* α=1.092 [.952, 1.310], β=.946; 492,480 / 1,203. Final 5: market α=1.055 [.901, 1.247], β=.940; P* α=1.025 [.896, 1.190], β=.908; 738,935 / 1,207. Final 10: market α=1.057 [.930, 1.208], β=.951; P* α=.981 [.875, 1.112], β=.901; 1,295,617 / 1,210. Exact paired Kalshi/Polymarket estimates and counts are in [pstar_placebo.tex](tables/phase5/pstar_placebo.tex). The paper-date playoff subset is not available in the Polymarket summary; the table caption records this coverage limit.
+The P* placebo table now places Kalshi and Polymarket fits side by side. Full-season (d) Polymarket fits: market α=1.541 [1.313, 1.852], β=1.196; P* α=1.497 [1.339, 1.723], β=1.189; 389,439 maker fills / 1,201 games. The Polymarket no-overtime market α=1.515 [1.296, 1.845], β=1.177, and P* α=1.381 [1.245, 1.582], β=1.125 (351,414 / 1,148) are invalid for inference because OT status depends on the realized outcome path; omitted from thesis tables/figures. Knowable: market α=1.115 [0.943, 1.358], β=.989; P* α=1.028 [.891, 1.218], β=.953; 402,173 / 1,201. Final 2: market α=1.116 [.919, 1.405], β=1.001; P* α=1.170 [.999, 1.434], β=.975; 389,153 / 1,191. Final 3: market α=1.086 [.917, 1.328], β=.972; P* α=1.092 [.952, 1.310], β=.946; 492,480 / 1,203. Final 5: market α=1.055 [.901, 1.247], β=.940; P* α=1.025 [.896, 1.190], β=.908; 738,935 / 1,207. Final 10: market α=1.057 [.930, 1.208], β=.951; P* α=.981 [.875, 1.112], β=.901; 1,295,617 / 1,210. Exact paired Kalshi/Polymarket estimates and counts are in [pstar_placebo.tex](../tables/phase5/pstar_placebo.tex). The paper-date playoff subset is not available in the Polymarket summary; the table caption records this coverage limit.
 
-The supplied Polymarket summary does not contain wall minutes to game end or overtime indicators grouped by final longshot outcome, so the existing [wall-time/overtime table](tables/phase5/mechanism_walltime_overtime.tex) remains Kalshi-only. For the mechanism fields present in both platform summaries, a side-by-side table reports final-three-minute 0.05–0.20 longshot `Y−p` inside and outside (d): inside (d), Kalshi market −.0651 [−.0768, −.0518], P* −.0939 [−.1059, −.0811]; Polymarket market −.0646 [−.0774, −.0500], P* −.0906 [−.1035, −.0769] (90,512 fills / 453 games). Outside (d), Kalshi market .0334 [−.0036, .0739], P* .0083 [−.0282, .0475]; Polymarket market .0346 [−.0042, .0737], P* .0135 [−.0247, .0516] (61,855 / 301). Source: [mechanism_platform_comparison.tex](tables/phase5/mechanism_platform_comparison.tex), with complete inputs in the read-only Polymarket summary and Phase 5 publication JSON.
+The supplied Polymarket summary does not contain wall minutes to game end or overtime indicators grouped by final longshot outcome, so the existing [wall-time/overtime table](../tables/phase5/mechanism_walltime_overtime.tex) remains Kalshi-only. For the mechanism fields present in both platform summaries, a side-by-side table reports final-three-minute 0.05–0.20 longshot `Y−p` inside and outside (d): inside (d), Kalshi market −.0651 [−.0768, −.0518], P* −.0939 [−.1059, −.0811]; Polymarket market −.0646 [−.0774, −.0500], P* −.0906 [−.1035, −.0769] (90,512 fills / 453 games). Outside (d), Kalshi market .0334 [−.0036, .0739], P* .0083 [−.0282, .0475]; Polymarket market .0346 [−.0042, .0737], P* .0135 [−.0247, .0516] (61,855 / 301). Source: [mechanism_platform_comparison.tex](../tables/phase5/mechanism_platform_comparison.tex), with complete inputs in the read-only Polymarket summary and Phase 5 publication JSON.
 
 For calibration curves, each panel uses one coordinate across venues: own-token/market-YES for (d), and the shared seed-17 selected-team contract for final five. Game-clustered 95% bands for both venues are computed from the read-only Polymarket fill-level parquet. Validated Polymarket counts: (d), 389,439 fills / 1,201 games; final five, 738,935 / 1,207. Data and intervals: `data/interim/phase5/phase5_calibration_common_coordinates.csv`; validation: `data/interim/phase5/phase5_calibration_common_coordinates_validation.json`.
 
 ## Selection formula, paired Prelec differences, and headline-fit robustness
 
-For the (d) selection formula, the base is all in-game final-regulation and overtime trades with probability in the analysis range 0.03–0.97. At each price bin, π₁ and π₀ are the shares of base trades that fall in (d), separately by realized outcome. One-cent bins with fewer than 30 distinct in-window games for either outcome are pooled to their five-cent bin. The predicted curve is evaluated at the in-window mean probability in each bin. Observed and predicted calibration bands, and Prelec-fit intervals, use 2,000 game-cluster bootstrap draws. The predicted-curve market-price fit is α=1.350 [1.216, 1.523], β=1.087 [1.041, 1.151] (8,559,393 base trades / 1,000 games; 2,053,734 in-window / 683 games). With P* substituted, α=1.462 [1.319, 1.631], β=1.139 [1.090, 1.203] (8,464,104 / 955; 2,185,828 / 648). The no-overtime predicted fits (market α=1.204 [1.070, 1.355], β=1.037 [0.995, 1.089]; P* α=1.289 [1.167, 1.441], β=1.078 [1.042, 1.127]) are invalid for inference because OT status is outcome-dependent; those series were removed from the thesis figure. Curves: [selection_formula_calibration.pdf](figures/phase5/selection_formula_calibration.pdf) and [selection_formula_calibration.png](figures/phase5/selection_formula_calibration.png). Bin estimates and bands: `data/interim/phase5/phase5_selection_formula_bins.csv`; fit summaries: `data/interim/phase5/phase5_selection_formula.json`.
+For the (d) selection formula, the base is all in-game final-regulation and overtime trades with probability in the analysis range 0.03–0.97. At each price bin, π₁ and π₀ are the shares of base trades that fall in (d), separately by realized outcome. One-cent bins with fewer than 30 distinct in-window games for either outcome are pooled to their five-cent bin. The predicted curve is evaluated at the in-window mean probability in each bin. Observed and predicted calibration bands, and Prelec-fit intervals, use 2,000 game-cluster bootstrap draws. The predicted-curve market-price fit is α=1.350 [1.216, 1.523], β=1.087 [1.041, 1.151] (8,559,393 base trades / 1,000 games; 2,053,734 in-window / 683 games). With P* substituted, α=1.462 [1.319, 1.631], β=1.139 [1.090, 1.203] (8,464,104 / 955; 2,185,828 / 648). The no-overtime predicted fits (market α=1.204 [1.070, 1.355], β=1.037 [0.995, 1.089]; P* α=1.289 [1.167, 1.441], β=1.078 [1.042, 1.127]) are invalid for inference because OT status is outcome-dependent; those series were removed from the thesis figure. Curves: [selection_formula_calibration.pdf](../figures/phase5/selection_formula_calibration.pdf) and [selection_formula_calibration.png](../figures/phase5/selection_formula_calibration.png). Bin estimates and bands: `data/interim/phase5/phase5_selection_formula_bins.csv`; fit summaries: `data/interim/phase5/phase5_selection_formula.json`.
 
 Paired market-minus-P* isotonic Prelec α differences, using the same trades and resampled games for each pair, are: (d) +0.047 [−0.105, 0.228] (1,202 games); knowable +0.132 [0.051, 0.234] (1,210); final 5 +0.060 [−0.003, 0.130] (1,211). The no-overtime paired difference (+0.142 [−0.003, 0.318], 1,149 games) is invalid for inference because OT status is outcome-dependent and has been removed from thesis tables/figures. Intervals are 95% game-clustered bootstrap CIs, 2,000 draws. Full results: `data/interim/phase5/phase5_paired_alpha_differences.csv` and `data/interim/phase5/phase5_paired_alpha_differences.json`.
 
@@ -579,7 +579,7 @@ Headline-fit robustness reports isotonic trade-weighted α with 95% game-cluster
 | Final 5 | Market | 1.053 [0.919, 1.210] | 1.088 [0.935, 1.281] | 1.114 [0.964, 1.299] |
 | Final 5 | P* | 0.993 [0.874, 1.121] | 1.041 [0.907, 1.205] | 1.030 [0.892, 1.195] |
 
-The full samples, game counts, β estimates, and intervals are in `data/interim/phase5/phase5_alpha_robustness.csv` and `data/interim/phase5/phase5_alpha_robustness.json`. The analyses are reproducible with [phase5_selection_formula.py](src/phase5_selection_formula.py).
+The full samples, game counts, β estimates, and intervals are in `data/interim/phase5/phase5_alpha_robustness.csv` and `data/interim/phase5/phase5_alpha_robustness.json`. The analyses are reproducible with [phase5_selection_formula.py](../src/phase5_selection_formula.py).
 
 ## Selection-gap decomposition by price band
 
@@ -594,7 +594,7 @@ Estimates are trade weighted and shown in price points; CIs are 95% game-cluster
 
 The archived no-overtime market decomposition rows (0.05–0.20: observed −6.61 [−8.81, −3.86], predicted −2.33 [−4.08, −0.69], remainder −4.28 [−6.56, −1.62]; 0.10–0.40: observed −8.71 [−12.32, −4.76], predicted −3.01 [−5.43, −0.59], remainder −5.70 [−8.58, −2.58]) are invalid for inference because OT status is outcome-dependent and are excluded from the thesis table. Archived P* no-OT rows are invalid for the same reason and removed; P* market-price-band decomposition rows are omitted because they do not measure P* calibration.
 
-Point estimates, bootstrap details, and the scripts are in `data/interim/phase5/phase5_selection_decomposition.json`, `data/interim/phase5/phase5_selection_decomposition.csv`, and [phase5_selection_decomposition.py](src/phase5_selection_decomposition.py). Knowable-window estimates are separately saved in `data/interim/phase5/phase5_selection_decomposition_knowable.json`.
+Point estimates, bootstrap details, and the scripts are in `data/interim/phase5/phase5_selection_decomposition.json`, `data/interim/phase5/phase5_selection_decomposition.csv`, and [phase5_selection_decomposition.py](../src/phase5_selection_decomposition.py). Knowable-window estimates are separately saved in `data/interim/phase5/phase5_selection_decomposition_knowable.json`.
 
 ### Cross-fitted test of realized-end selection
 
@@ -636,8 +636,8 @@ future event—can generate the observed calibration pattern in the selected
 cohort. It strengthens the case for making windows defined by information
 available at the trade time central to the thesis. Reproduce with `make
 phase5-crossfit-selection-diagnostic`; implementation:
-[phase5_crossfit_selection_diagnostic.py](src/phase5_crossfit_selection_diagnostic.py),
-summary: [phase5_crossfit_selection_diagnostic.json](data/interim/phase5/phase5_crossfit_selection_diagnostic.json),
+[phase5_crossfit_selection_diagnostic.py](../src/phase5_crossfit_selection_diagnostic.py),
+summary: [phase5_crossfit_selection_diagnostic.json](../data/interim/phase5/phase5_crossfit_selection_diagnostic.json),
 and game-level predictions:
 `data/interim/phase5/phase5_crossfit_selection_diagnostic_games.csv`.
 
@@ -658,7 +658,7 @@ independent measurement system. The near-zero remainder is also trade-weight
 specific: the game-weighted Polymarket remainder is +2.89 points, with a
 fixed-prediction game-bootstrap interval of −0.13 to +6.19 points. Reproduce with `make
 phase5-polymarket-selection-crossfit`; implementation:
-[phase5_polymarket_selection_crossfit.py](src/phase5_polymarket_selection_crossfit.py),
+[phase5_polymarket_selection_crossfit.py](../src/phase5_polymarket_selection_crossfit.py),
 summary: `data/interim/phase2/polymarket_crossfit_selection_diagnostic.json`,
 game-level predictions:
 `data/interim/phase2/polymarket_crossfit_selection_diagnostic_games.csv`.
@@ -680,8 +680,8 @@ multiple-testing adjusted and use the original model-refit bootstrap. The
 point estimates support outcome-dependent selection as a plausible accounting
 mechanism in pooled trades, but weighting and chronological holdouts do not
 establish a stable, game-level predictive fit. The ten-minute cross-venue comparison is visualized in
-[crossfit_selection_validation.pdf](figures/phase5/crossfit_selection_validation.pdf)
-and [crossfit_selection_validation.png](figures/phase5/crossfit_selection_validation.png);
+[crossfit_selection_validation.pdf](../figures/phase5/crossfit_selection_validation.pdf)
+and [crossfit_selection_validation.png](../figures/phase5/crossfit_selection_validation.png);
 recreate it with `make phase5-selection-crossfit-figure`.
 
 ### Cross-fit weighting, influence, and chronological holdout audit
@@ -725,7 +725,7 @@ approximate scale of the market gap, but this test is underpowered to
 distinguish a close fit from a meaningful miss. It does not validate the
 random-fold near-zero remainder as a stable out-of-time result. This is one
 post-hoc same-season split, not an independent-season replication. Full
-outputs are in [phase5_temporal_selection_validation.json](data/interim/phase5/phase5_temporal_selection_validation.json),
+outputs are in [phase5_temporal_selection_validation.json](../data/interim/phase5/phase5_temporal_selection_validation.json),
 reproducible with `make phase5-temporal-selection-validation`.
 
 The postponed Golden State–Minnesota contract originally scheduled for
@@ -735,11 +735,11 @@ It contributes zero final-five quiet-stoppage longshot trades and zero
 5–20¢ trades in the ten-minute realized-end window; adding it therefore does
 not alter the project-designated quiet-stoppage estimate or headline selection diagnostic. This
 resolves the linkage question without changing the canonical sample. Details
-and reproduction are in [DEVIATIONS.md](DEVIATIONS.md) and
+and reproduction are in [DEVIATIONS.md](../DEVIATIONS.md) and
 `make phase5-postponed-game-sensitivity`.
 
 The weighting and fixed-prediction bootstrap calculations are in
-[phase5_selection_inference_audit.json](data/interim/phase5/phase5_selection_inference_audit.json),
+[phase5_selection_inference_audit.json](../data/interim/phase5/phase5_selection_inference_audit.json),
 reproducible with `make phase5-selection-inference-audit`. Taken together,
 these checks support the narrower statement that outcome-dependent selection
 can account for much of the retrospective-window gap in this season's
@@ -924,7 +924,7 @@ Matched-minute estimates use the jointly observed first minute selected for the 
 | Final 5 | 0.05–0.20 | 545 | -2.06 [-5.29, 1.70] (54,444) | -0.85 [-3.50, 1.96] (545) | 0.03 [-2.55, 2.55] (545) |
 | Final 5 | 0.10–0.40 | 544 | 1.61 [-3.53, 6.82] (62,499) | 0.24 [-3.32, 3.74] (544) | -0.13 [-3.39, 3.22] (544) |
 
-The full outcome crosswalk is `data/interim/phase5/phase5_residual_outcome_mismatch_audit.csv`, with a summary in `data/interim/phase5/phase5_residual_outcome_mismatch_audit.json`. Recomputed trade-weighted and first-entry estimates, including maker-side splits, are in [phase5_residual_outcome_estimators.csv](data/interim/phase5/phase5_residual_outcome_estimators.csv); corrected matched-minute estimates are in [phase5_residual_polymarket_matched_estimators.csv](data/interim/phase5/phase5_residual_polymarket_matched_estimators.csv). The audited residual input is cached at `data/interim/phase5/phase5_residual_polymarket_audited_cache.parquet`. Reproduction: [audit_polymarket_residual_outcomes.py](src/audit_polymarket_residual_outcomes.py), [phase5_residual_mechanisms.py](src/phase5_residual_mechanisms.py), [phase5_residual_outcome_weighting.py](src/phase5_residual_outcome_weighting.py), and [phase5_residual_polymarket_matched_estimators.py](src/phase5_residual_polymarket_matched_estimators.py). No position-conditioned wallet mechanism analysis was performed; inventory transitions are required to identify those mechanisms.
+The full outcome crosswalk is `data/interim/phase5/phase5_residual_outcome_mismatch_audit.csv`, with a summary in `data/interim/phase5/phase5_residual_outcome_mismatch_audit.json`. Recomputed trade-weighted and first-entry estimates, including maker-side splits, are in [phase5_residual_outcome_estimators.csv](../data/interim/phase5/phase5_residual_outcome_estimators.csv); corrected matched-minute estimates are in [phase5_residual_polymarket_matched_estimators.csv](../data/interim/phase5/phase5_residual_polymarket_matched_estimators.csv). The audited residual input is cached at `data/interim/phase5/phase5_residual_polymarket_audited_cache.parquet`. Reproduction: [audit_polymarket_residual_outcomes.py](../src/audit_polymarket_residual_outcomes.py), [phase5_residual_mechanisms.py](../src/phase5_residual_mechanisms.py), [phase5_residual_outcome_weighting.py](../src/phase5_residual_outcome_weighting.py), and [phase5_residual_polymarket_matched_estimators.py](../src/phase5_residual_polymarket_matched_estimators.py). No position-conditioned wallet mechanism analysis was performed; inventory transitions are required to identify those mechanisms.
 
 The Polymarket selection-analysis outputs already use the audited token join in `src/run_polymarket_selection_analysis.py`: `y_own = (asset == winner_token)`, followed by selected-team/longshot folding. The saved selection summary reports 4,598,761 maker rows assigned, zero unknown outcome-token rows, and one market-mapping error for game 401857824 (market/shared assignment missing). The published isotonic alpha estimates (95% game-clustered CIs) are unchanged: (d) market 1.541 [1.313, 1.852], P* 1.497 [1.339, 1.723]; knowable market 1.115 [0.943, 1.358], P* 1.028 [0.891, 1.218]; final 5 market 1.055 [0.901, 1.247], P* 1.025 [0.896, 1.190]. The inside/outside-(d) split is unchanged as well: market `Y−p` −6.46 [−7.74, −5.00] vs +3.46 [−0.42, 7.37] points; P* placebo `Y−P*` −9.06 [−10.35, −7.69] vs +1.35 [−2.47, 5.16] points. The OT-excluded fit remains invalid for inference under the prior selection-bias correction.
 
@@ -956,7 +956,7 @@ locate the source of the pricing gap: no outcome-based wallet-type estimates
 are included here. The profile file and code are
 `data/interim/phase6/polymarket_wallet_behavior_profiles.csv`,
 `data/interim/phase6/polymarket_wallet_behavior_summary.json`,
-and [`phase6_wallet_profiles.py`](src/phase6_wallet_profiles.py). The study
+and [`phase6_wallet_profiles.py`](../src/phase6_wallet_profiles.py). The study
 definitions and the position-ledger requirements are in
 [`WALLET_STUDY.md`](WALLET_STUDY.md).
 
@@ -1004,7 +1004,7 @@ forecasting skill, net wallet profits, causal price impact, or account
 identity. Both comparisons remain exploratory and selected on the target
 cohort.
 Reproduce with `make phase6-wallet-common-support`; outputs are
-[`polymarket_wallet_common_support.csv`](data/interim/phase6/polymarket_wallet_common_support.csv)
+[`polymarket_wallet_common_support.csv`](../data/interim/phase6/polymarket_wallet_common_support.csv)
 and its JSON design summary.
 
 Cutoff sensitivity is directionally consistent. The maker-versus-taker
@@ -1020,7 +1020,7 @@ is only −0.01 to −0.03 points; the 60-second and coarse-P* intervals include
 zero. This is a small sensitivity that should be reported rather than hidden.
 These checks remain exploratory. Reproduce with
 `make phase6-wallet-profile-sensitivity`; output is
-[`polymarket_wallet_profile_sensitivity.csv`](data/interim/phase6/polymarket_wallet_profile_sensitivity.csv).
+[`polymarket_wallet_profile_sensitivity.csv`](../data/interim/phase6/polymarket_wallet_profile_sensitivity.csv).
 
 A deterministic, stratified 210 wallet-market-pair sample was fetched from
 the public Activity API from the target cohort (4,344 TRADE, 100 MERGE, and
@@ -1063,7 +1063,7 @@ this API sample. This comparison therefore does not validate full token
 balances. A complete position mechanism test still requires on-chain
 split/merge/redemption and ERC-1155 transfer reconstruction, plus independent
 balance checks. Reproduction is `make phase6-wallet-position-sample`; see
-[`phase6_wallet_position_sample.py`](src/phase6_wallet_position_sample.py)
+[`phase6_wallet_position_sample.py`](../src/phase6_wallet_position_sample.py)
 and the raw cached sample under
 `data/raw/polymarket/activity_wallet_market_sample/`.
 Receipt validation is reproduced with `make phase6-wallet-receipt-validation`
@@ -1280,7 +1280,7 @@ advertises specialized academic access, but its discount price is not public
 Reproduce with
 `make phase6-wallet-gap-decomposition`. Code and machine-readable outputs are
 in `data/interim/phase6/prior_game_behavior/gap_decomposition/`
-and [`phase6_wallet_gap_decomposition.py`](src/phase6_wallet_gap_decomposition.py).
+and [`phase6_wallet_gap_decomposition.py`](../src/phase6_wallet_gap_decomposition.py).
 
 ### Phase 6f: profile-level taker flow and subsequent price deviations
 
@@ -1334,7 +1334,7 @@ during stoppages, and no historical order-book quote series is available in
 this panel. This Polymarket result cannot explain the Kalshi registered
 estimate. Reproduce
 with `make phase6-taker-flow-impact`; code and outputs are in
-[`phase6_taker_flow_impact.py`](src/phase6_taker_flow_impact.py) and
+[`phase6_taker_flow_impact.py`](../src/phase6_taker_flow_impact.py) and
 `data/interim/phase6/taker_flow_impact/`.
 
 #### Benchmark and timing-quality sensitivity completed 2026-10-22
@@ -1390,7 +1390,7 @@ result remains exploratory and predictive, not causal. Outputs are in
 ### Phase 6g: prospective Polymarket quote and wallet-flow capture
 
 A public-data collector is implemented in
-[`collect_polymarket_prospective.py`](src/collect_polymarket_prospective.py).
+[`collect_polymarket_prospective.py`](../src/collect_polymarket_prospective.py).
 It matches ESPN's current and near-term NBA schedule to Polymarket's exact
 single-game moneyline markets, captures the full public CLOB market stream
 (including order-book levels, best bid/ask and last-trade messages), and

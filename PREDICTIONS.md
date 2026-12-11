@@ -2,7 +2,7 @@
 
 This file preserves the pre-specified predictions. Later analysis corrections
 in `DEVIATIONS.md` mark market-price-band `price - P*` tests uninterpretable;
-those tests are not treated as supporting evidence in `RESULTS.md`.
+those tests are not treated as supporting evidence in `notes/RESULTS.md`.
 
 ## Scope and measurement
 

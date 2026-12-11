@@ -1,21 +1,26 @@
-"""Check two descriptive numbers quoted in the thesis text against the raw data.
+"""Check descriptive numbers quoted in the thesis text against the raw data.
 
-Neither number is stored in the other saved outputs, so this script recomputes
-them and writes them to one small JSON file.
+These numbers are not stored in the other saved outputs, so this script
+recomputes them and writes them to one small JSON file.
 
 1. Section 6.4: among the paired games, how many have at least one winning
    eligible contract in the ten-minute retrospective window, and how many in
    the final five regulation minutes. The thesis quotes 66 and 122.
 2. Section 4: the median gap in seconds between ESPN's end-of-game record and
-   the last play before it. The thesis quotes 4 seconds.
+   the ESPN record before it. The thesis quotes 4 seconds.
+3. Section 6.9: the Polymarket on-chain inventory sample. The thesis quotes 556
+   wallet-market pairs from 487 wallets, 477 matched, 221 already holding.
 
 This needs the full local data cache (trade panel and ESPN play-by-play). It
 does not run from a public clone. Run from the repository root:
 
     python analysis/verify_thesis_counts_2026_12_11.py
+
+Use --part to rerun one check and keep the saved results of the others.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -26,6 +31,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/interim/phase5/thesis_count_checks_2026_12_11.json"
 PBP_DIR = ROOT / "data/interim/espn_pbp/season=2026/season_type=2"
+P6 = ROOT / "data/interim/phase6"
 
 PRICE_LOW, PRICE_HIGH = 0.05, 0.20
 PSTAR_LOW, PSTAR_HIGH = 0.03, 0.97
@@ -127,13 +133,50 @@ def end_record_delay(pbp_dir: Path = PBP_DIR) -> dict:
     }
 
 
+def polymarket_inventory_sample(p6: Path = P6) -> dict:
+    """Size of the on-chain inventory sample (Section 6.9).
+
+    Uses the same two sample files and the same match and holding rules as
+    src/phase6_inventory_extension_summary.py. Only counts are written; no
+    wallet addresses leave the local data.
+    """
+    original = pd.read_csv(p6 / "polymarket_wallet_exact_fill_balance_sample.csv")
+    extension = pd.read_csv(
+        p6 / "inventory_extension/polymarket_wallet_exact_fill_balance_sample.csv")
+    rows = pd.concat([original, extension], ignore_index=True)
+    matched = rows.status.eq("unique_order_and_transfer")
+    holding = matched & pd.to_numeric(
+        rows.balance_immediately_before_matched_transfer, errors="coerce").gt(1e-6)
+    return {
+        "sampled_wallet_market_pairs": int(len(rows)),
+        "unique_wallets": int(rows.wallet.astype(str).str.lower().nunique()),
+        "matched_on_chain": int(matched.sum()),
+        "already_held_same_outcome": int(holding.sum()),
+        "thesis_values": {"pairs": 556, "wallets": 487, "matched": 477, "held": 221},
+    }
+
+
+CHECKS = {
+    "section_6_4_winning_contract_games": winning_contract_game_counts,
+    "section_4_end_record_delay": end_record_delay,
+    "section_6_9_polymarket_inventory_sample": polymarket_inventory_sample,
+}
+PARTS = {"trades": "section_6_4_winning_contract_games",
+         "delay": "section_4_end_record_delay",
+         "polymarket": "section_6_9_polymarket_inventory_sample"}
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--part", choices=["all", *PARTS], default="all",
+                        help="which check to run; others keep their saved results")
+    args = parser.parse_args()
+    keys = list(CHECKS) if args.part == "all" else [PARTS[args.part]]
+    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    out["purpose"] = "Checks of descriptive numbers quoted in the thesis text"
     try:
-        out = {
-            "purpose": "Checks of two descriptive numbers quoted in the thesis text",
-            "section_6_4_winning_contract_games": winning_contract_game_counts(),
-            "section_4_end_record_delay": end_record_delay(),
-        }
+        for key in keys:
+            out[key] = CHECKS[key]()
     except FileNotFoundError as exc:
         raise SystemExit(
             "This check needs the full data archive under data/ (see README, "
