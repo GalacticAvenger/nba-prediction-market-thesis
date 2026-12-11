@@ -19,9 +19,9 @@ Prediction market prices are widely viewed as the real probability, but recent w
 | Path | Contents |
 |---|---|
 | `thesis/` | The submitted thesis PDF |
-| `analysis/` | Scripts for the final thesis: figures, the fair-pricing simulation and its sensitivity sweep, the added estimands, and the checks of numbers quoted in the text |
-| `src/` | The data pipeline (ingestion, play-by-play matching, the P* model, the trade panel) and the Phase 5 and 6 analyses. It also holds exploratory scripts whose results are not in the thesis |
-| `data/interim/` | Saved outputs: the JSON and CSV files that hold every number reported in the thesis, plus game-level files |
+| `analysis/` | Scripts for the final thesis: figures, the fair-pricing simulation and its sensitivity sweep, the added estimands, and the checks of numbers quoted in the text. `analysis/README.md` describes each one |
+| `src/` | The data pipeline (ingestion, play-by-play matching, the P* model, the trade panel) and the Phase 5 and 6 analyses. `src/README.md` describes every script and says which thesis item it feeds |
+| `data/interim/` | Saved outputs: the JSON and CSV files that hold every number reported in the thesis, plus game-level files. `data/interim/README.md` describes every file |
 | `figures/thesis/` | Figures 1 to 3 with the values plotted in each |
 | `figures/phase5/`, `tables/phase5/` | Outputs of the earlier Phase 5 pipeline. They are not used in the thesis, and several report payoff minus price |
 | `notes/` | Working notes kept during the analysis. See `notes/README.md` |

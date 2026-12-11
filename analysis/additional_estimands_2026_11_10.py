@@ -1,4 +1,4 @@
-"""Additional thesis estimands requested 2026-11-10.
+"""Additional thesis estimands, added 2026-11-10.
 
 Uses A = p - Y and 2,000 game-cluster bootstrap draws throughout. Reads source
 data and prior audit output; does not modify any draft. Item 6 is deliberately

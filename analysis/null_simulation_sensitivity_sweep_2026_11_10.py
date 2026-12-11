@@ -1,7 +1,7 @@
 """Prespecified 3x2 NBA null-simulation sensitivity sweep.
 Each cell uses the same 1,000 seasons, 1,230 games/season, and seed.
 Only the arrival closeness coefficient and added late-close wall delay vary.
-No draft is edited; no parameter is tuned to match observed results."""
+No parameter is tuned to match observed results."""
 from __future__ import annotations
 import json, math
 from pathlib import Path
