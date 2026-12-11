@@ -397,3 +397,12 @@ Several earlier output files still store Y − p; their names and conversion
 rule are listed in `README.md`. Retaining those files preserves the original
 analysis outputs and does not change the convention used in the thesis tables
 or figures.
+
+## Submission changes (2026-12-11)
+
+These changes were made while preparing the submitted package. None changes a reported estimate.
+
+1. `analysis/null_simulation_fair_pricing_2026_11_10.py` now runs without the raw panels. When they are absent it reuses the saved observed-season comparison values and labels them. A rerun from a clean copy reproduced every simulated estimate in the saved output exactly. The script also accepts `--seasons` and `--out` for a short check run.
+2. `analysis/verify_thesis_counts_2026_12_11.py` was added to recompute two descriptive numbers quoted in the thesis text that are not stored in the other outputs.
+3. Final edits to the thesis text corrected three statements to match the saved outputs: the five-minute paired interval (−9.95 to −4.26), the bootstrap draw counts by table, and the simulation's added-delay rule (last ten possessions of regulation and last three of each overtime). The NHL comparison in Section 6.8 now quotes the same-date NBA sample without the P* filter (3.77 and +6.55), as Section 5.4 describes.
+
