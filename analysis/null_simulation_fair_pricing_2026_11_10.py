@@ -1,4 +1,4 @@
-"""Fair-pricing null simulation, 1,000 seasons x 1,230 games; no draft edits.
+"""Fair-pricing null simulation, 1,000 seasons x 1,230 games.
 Prices are exact probabilities under each simulated random-walk game, computed
 by backward induction. Only estimator sufficient statistics are retained."""
 from __future__ import annotations
