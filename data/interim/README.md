@@ -36,6 +36,7 @@ Unless a file says otherwise, gaps are in probability units (0.0624 is 6.24 perc
 
 | File | Contents |
 |---|---|
+| `all_games_window_difference_2026_12_23.json` | Window difference using every game with a trade in either window, and first-trade sample sizes. In percentage points, price minus payoff. Added after submission |
 | `phase5_final5_estimand_contrasts.csv`, `phase5_final5_estimand_diagnostics.json`, `phase5_final5_game_diagnostics.csv`, `phase5_final5_trade_row_deciles.csv` | The weighting audit of the final five minutes |
 | `phase5_final5_longshot_weighting.csv` | An earlier version of that audit |
 | `phase5_clock_zero_edge_sensitivity.csv` | Sensitivity to trades stamped at 0:00 of the fourth quarter |

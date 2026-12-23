@@ -408,3 +408,11 @@ These changes were made while preparing the submitted package. None changes a re
 4. Working notes moved into `notes/` with an index, and their internal links were updated. The top-level README gained the thesis abstract, a repository map, and provenance rows for numbers quoted in the text outside the numbered tables.
 5. The caption of the earlier-pipeline table `tables/phase5/primary_estimand_band_tests.tex` and the string that generates it now say "Project-designated" where they said "Pre-specified", in line with `SPECIFICATION_STATUS.md`. No value in that table changed.
 6. Added `src/README.md`, `analysis/README.md` and `data/interim/README.md`, which describe every script and saved file and say which thesis item each one feeds.
+
+## Changes after submission (2026-12-23)
+
+The submitted thesis and its reported numbers are unchanged.
+
+1. The 557-game NBA and 461-game NHL paired samples require eligible trades in both windows. Entry into the retrospective window depends on when the game ends, so these samples are chosen partly with later information. The +0.41 final five estimate on the 557 games is therefore descriptive. The +1.12 estimate on all 658 games does not have this problem.
+2. `analysis/all_games_window_difference_2026_12_23.py` compares the windows using every game with an eligible trade in either one. The difference is −5.08 (−8.47 to −2.17) for the NBA and −4.16 (−7.73 to −0.71) for the NHL. This was added after all earlier results had been seen.
+3. The thesis sample size calculation (about 1,070 games) uses the equal game weight estimate, which does not have to be zero under fair prices. With the first trade per game in the final five minutes (684 games, standard deviation 34.5 points), about 9,400 games are needed to detect a 1 point gap with 80% power and about 1,000 for a 3 point gap. First trades tied at the same timestamp are averaged within a game.

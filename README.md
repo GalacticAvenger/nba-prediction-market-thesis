@@ -10,6 +10,19 @@ This repository holds the analysis code, the saved outputs behind every table an
 
 Prediction market prices are widely viewed as the real probability, but recent work argues that near the end of sports games, low priced contracts on Kalshi win less often than the price implies. This thesis asks if this gap is a reflection of mispricing or of measurement. Kalshi trades from the 2025-2026 NBA and NHL seasons are examined for contracts ranging from 5¢ to 20¢. The first finding is that the price to payoff gap depends on how the window is drawn. A window drawn using the ten minutes before the final play of the game shows that prices exceeded payoffs by 6.24 percentage points (95% CI 3.45 to 8.39), whereas in the final five minutes of regulation of the same games, the gap is not statistically significant, measured at 0.41 (−3.88 to 4.01). The second finding is that weighting each game equally does not produce a fair test of pricing. How heavily a game is traded relates to how it ends. This weighting raises the gap in NBA games and lowers it in NHL. A simulation with fair pricing is used to test this, showing the backward window still has a 4-to-5-point gap, whereas methods that identify in real time if a trade is included in the window and how much it is weighted produce no gap. Methods that follow this rule produce a gap of about 1 point in the real data; however, the confidence interval does include 0. Since one season of data cannot rule out a gap, I do not claim the market is efficient. The contribution is a rule for determining what windows and weighting can test fair pricing.
 
+### Note added December 23, 2026
+
+The abstract above is the submitted text and matches the thesis PDF. Its 0.41 estimate uses only the 557 games with eligible trades in both windows. Whether a game has a trade in the retrospective window depends on when the game ended, so that sample is chosen partly with information from after the trade. The final five minute estimate that avoids this uses all 658 games with P* and is +1.12 (−2.83 to +4.36), as reported in Table 6.
+
+A comparison that keeps every game with an eligible trade in either window (pooled trades, no P* filter) gives:
+
+| League | Games | Retrospective | Final five | Difference |
+|---|---|---|---|---|
+| NBA | 690 | +6.36 (+4.07 to +8.28) | +1.28 (−2.40 to +4.46) | −5.08 (−8.47 to −2.17) |
+| NHL | 1,121 | +5.55 (+3.28 to +7.34) | +1.38 (−1.83 to +4.21) | −4.16 (−7.73 to −0.71) |
+
+These come from `analysis/all_games_window_difference_2026_12_23.py` and are not in the submitted thesis.
+
 ![Figure 3 of the thesis](figures/thesis/figure3_nba_estimates_and_simulation.png)
 
 *Thesis Figure 3. Each NBA estimate with its 95% confidence interval, where the gap is price minus payoff. Estimates are grouped by whether inclusion and weight are fixed at the time of the trade. Diamonds are the fair-price simulation values.*
@@ -45,6 +58,8 @@ Some retained diagnostic outputs predate the final convention and store **payoff
 | Figures 1–3 | `python analysis/build_thesis_figures_2026_11_16.py` | a few seconds | plotted values match the saved CSVs to floating-point rounding |
 | Table 2 and Table B1 (fair-price simulation) | `python analysis/null_simulation_fair_pricing_2026_11_10.py` | about 2 minutes | every simulated estimate matches the saved JSON exactly |
 | Table B2 (six basketball settings) | `python analysis/null_simulation_sensitivity_sweep_2026_11_10.py` | about 1 minute | every value matches the saved JSON exactly |
+
+The comparison added after submission also needs no raw data: `python analysis/all_games_window_difference_2026_12_23.py`.
 
 The simulation script also reports a few observed-season comparison values (overtime share and trade-count ratio). Those need the raw panels, so without them the script reuses the saved values and says so in its output; the simulated estimates do not depend on them. For a quick check that does not overwrite the saved output, run `python analysis/null_simulation_fair_pricing_2026_11_10.py --seasons 20 --out /tmp/sim_check.json`.
 

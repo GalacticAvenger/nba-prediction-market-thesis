@@ -1,0 +1,65 @@
+{
+  "convention": "price minus payoff, percentage points, pooled trades",
+  "difference": "final five regulation minutes minus retrospective ten minutes",
+  "bootstrap": {
+    "draws": 20000,
+    "seed": 7,
+    "unit": "game"
+  },
+  "NBA": {
+    "games": 690,
+    "retrospective": {
+      "estimate": 6.36,
+      "ci95": [
+        4.07,
+        8.28
+      ]
+    },
+    "final_five": {
+      "estimate": 1.28,
+      "ci95": [
+        -2.4,
+        4.46
+      ]
+    },
+    "difference": {
+      "estimate": -5.08,
+      "ci95": [
+        -8.47,
+        -2.17
+      ]
+    }
+  },
+  "NHL": {
+    "games": 1121,
+    "retrospective": {
+      "estimate": 5.55,
+      "ci95": [
+        3.28,
+        7.34
+      ]
+    },
+    "final_five": {
+      "estimate": 1.38,
+      "ci95": [
+        -1.83,
+        4.21
+      ]
+    },
+    "difference": {
+      "estimate": -4.16,
+      "ci95": [
+        -7.73,
+        -0.71
+      ]
+    }
+  },
+  "first_trade_power_80pct": {
+    "games": 684,
+    "sd": 34.5,
+    "games_needed": {
+      "1pp": 9364,
+      "3pp": 1040
+    }
+  }
+}
