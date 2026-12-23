@@ -1,8 +1,6 @@
 # Late Game Windows and Longshot Prices in NBA Prediction Markets
 
-Sam Meddin. CSEC Senior Project, Yale University, December 2026. Advisor: Yang Cai.
-
-**Thesis:** [`thesis/Meddin_CSEC_Senior_Thesis.pdf`](thesis/Meddin_CSEC_Senior_Thesis.pdf)
+Sam Meddin. CSEC Senior Project, Yale University, December 2026.
 
 This repository holds the analysis code, the saved outputs behind every table and figure, and the figures for the thesis. The main data are 2025–26 Kalshi NBA trades joined to ESPN play-by-play. NHL and Polymarket analyses and a stylized fair-pricing simulation are extensions. The raw source data and the large intermediate trade panels are not in the repository; "What can be rerun" below says what works without them.
 
@@ -12,7 +10,7 @@ Prediction market prices are widely viewed as the real probability, but recent w
 
 ### Note added December 23, 2026
 
-The abstract above is the submitted text and matches the thesis PDF. Its 0.41 estimate uses only the 557 games with eligible trades in both windows. Whether a game has a trade in the retrospective window depends on when the game ended, so that sample is chosen partly with information from after the trade. The final five minute estimate that avoids this uses all 658 games with P* and is +1.12 (−2.83 to +4.36), as reported in Table 6.
+The abstract above is the text of the submitted thesis. Its 0.41 estimate uses only the 557 games with eligible trades in both windows. Whether a game has a trade in the retrospective window depends on when the game ended, so that sample is chosen partly with information from after the trade. The final five minute estimate that avoids this uses all 658 games with P* and is +1.12 (−2.83 to +4.36), as reported in Table 6.
 
 A comparison that keeps every game with an eligible trade in either window (pooled trades, no P* filter) gives:
 
@@ -31,7 +29,6 @@ These come from `analysis/all_games_window_difference_2026_12_23.py` and are not
 
 | Path | Contents |
 |---|---|
-| `thesis/` | The submitted thesis PDF |
 | `analysis/` | Scripts for the final thesis: figures, the fair-pricing simulation and its sensitivity sweep, the added estimands, and the checks of numbers quoted in the text. `analysis/README.md` describes each one |
 | `src/` | The data pipeline (ingestion, play-by-play matching, the P* model, the trade panel) and the Phase 5 and 6 analyses. `src/README.md` describes every script and says which thesis item it feeds |
 | `data/interim/` | Saved outputs: the JSON and CSV files that hold every number reported in the thesis, plus game-level files. `data/interim/README.md` describes every file |
