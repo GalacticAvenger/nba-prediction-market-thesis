@@ -11,3 +11,4 @@ Scripts written for the final thesis. Each one writes a small JSON or figure fil
 | `additional_estimands_2026_11_10.py` | Pooled paired-window estimates, equal game weight minus pooled contrasts, fixed clock sampling, the taker-side split, and the NHL paired levels | Tables 5, 6, 7, Sections 6.7 and 6.8 | Yes |
 | `pstar_filter_gap_comparison_2026_11_16.py` | Compares the gap before and after the P* filter | Section 5.2 | Yes |
 | `verify_thesis_counts_2026_12_11.py` | Recomputes descriptive numbers quoted in the text that no other output stores | Sections 4, 6.4, 6.9 | Yes |
+| `all_games_window_difference_2026_12_23.py` | Compares the two windows using every game with an eligible trade in either one, for the NBA and NHL, and computes the sample size needed to detect a gap with the first trade per game | Added after submission, not in the thesis | No |
