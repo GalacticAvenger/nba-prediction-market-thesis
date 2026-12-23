@@ -138,3 +138,16 @@ Beyond the files in the provenance table, `data/interim/` holds outputs of sensi
 ## Scope and limitations
 
 The selection model and simulation are descriptive tools for checking how a chosen window and weighting rule affect measured price-minus-payoff gaps. The simulation is stylized and is not fitted to play-by-play transitions. NHL and Polymarket results are extensions. None of these outputs alone establishes profitable mispricing or a causal effect of changing the window. See `DEVIATIONS.md` for the chronology of analysis decisions, including choices identified after results were inspected.
+
+## Short paper
+
+A shorter paper based on the thesis adds two things that the thesis does not report:
+
+- The comparison of the windows using every game with a trade in either window (`analysis/all_games_window_difference_2026_12_23.py`).
+- The Kalshi results for the window that starts when the fourth quarter clock first reaches 3:00 and runs for ten minutes of real time. The paper calls it the fixed start window. The saved files and `PREDICTIONS.md` call it the knowable window. For 5¢ to 20¢ contracts the pooled gap is +3.12 (+0.01 to +5.92), the equal game weight gap is +2.42 (+0.26 to +4.39), and the first trade per game gap is −1.26 (−4.21 to +1.54). These are in `data/interim/phase5/phase5_residual_outcome_estimators.csv`, stored as payoff minus price.
+
+Its main figure is `figures/paper/figure1_nba_estimates.png`, built by `python analysis/build_paper_figure_2026_12_23.py`.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The underlying Kalshi, ESPN and Polymarket data belong to their providers and are not covered by it.
